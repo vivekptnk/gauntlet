@@ -154,6 +154,6 @@ That discipline is what makes the output worth shipping.
 
 gauntlet ships as a general-purpose harness. The twelve rules and the six-phase sequence apply to any software project.
 
-For project-specific operational lessons - things the harness should know that are specific to your stack, your CI environment, your external integrations - add an **Extending** section to your local instance of the bootstrap prompt. Document what you learned: what paths caused failures, what integration behaviors surprised you, what environmental assumptions the harness needs to carry. Keep these notes in `.harness/` (git-excluded) so they travel with the harness state rather than being lost between sessions.
+For project-specific operational lessons - things the harness should know that are specific to your stack, your CI environment, your external integrations - add an **`## Operational context`** section in the project's own `.harness/` directory (git-excluded) - not in this file or the skill/bootstrap prompt itself. Document what you learned: what paths caused failures, what integration behaviors surprised you, what environmental assumptions the harness needs to carry. Keeping them in `.harness/` means they travel with the harness state rather than being lost between sessions.
 
 The harness carries these lessons forward. The methodology improves with use.

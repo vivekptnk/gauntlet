@@ -2,7 +2,7 @@
   <title id="phases-title">gauntlet phase sequence A-F</title>
   <desc id="phases-desc">
     Six-phase sequence: A Recon+Baseline, B Audit Wave, C Fix Waves, D Build Wave,
-    E Docs Wave, F Final Signoff. The orchestrator loops between phases, gating at
+    E Docs Wave, F Final Loop. The orchestrator loops between phases, gating at
     each transition.
   </desc>
 

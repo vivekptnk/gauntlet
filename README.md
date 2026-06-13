@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="gauntlet - a shield icon split into generator (left, blue) and evaluator (right, green) halves, connected by a gated loop arrow" width="820" />
+  <img src="docs/assets/logo.svg" alt="gauntlet - the wordmark beside three chevron gates a token passes through, the rightmost gate live in blue" width="820" />
 </p>
 <p align="center">
   A multi-agent generator-evaluator harness for Claude Code - it audits, fixes, builds, and hardens a repo in gated loops until adversarial judges sign off.
@@ -123,7 +123,7 @@ cp skills/gauntlet/SKILL.md ~/.claude/skills/gauntlet/
 
 ### Zero-install: Bootstrap prompt
 
-No Claude Code skill infrastructure needed. Open `BOOTSTRAP-PROMPT.md`, fill the `<ADD PROJECT-SPECIFIC GOALS HERE>` slot, and paste the whole thing into a fresh Claude Code session in your target repo. The orchestrator self-organizes from there.
+No Claude Code skill infrastructure needed. Open `BOOTSTRAP-PROMPT.md`, fill the `<ADD PROJECT GOALS ...>` slot, and paste the whole thing into a fresh Claude Code session in your target repo. The orchestrator self-organizes from there.
 
 ---
 
@@ -184,7 +184,7 @@ The clearest proof the gate discipline matters comes from that MLX port: a PyTor
 
 4. A train-time-only model bug: the ported attention had no dropout - invisible to every passing numerical-parity test (all run in eval mode) but would corrupt training dynamics. Caught by an architecture-fidelity judge reading the port against the reference source side-by-side.
 
-**What the harness confirmed:** numerical parity to the PyTorch reference was verified to ~1e-6 (end-to-end results within ~430× tolerance, all inside spec). The gate held the bar.
+**What the harness confirmed:** numerical parity to the PyTorch reference was verified to ~1e-6 (end-to-end results ~430× inside the tolerance bound, comfortably within spec). The gate held the bar.
 
 Full story: [docs/CASE-STUDY.md](docs/CASE-STUDY.md)
 
@@ -208,7 +208,7 @@ gauntlet is an independent open-source methodology. It is not affiliated with or
 |------|--------|
 | Core harness skill (`/gauntlet`) | Shipped |
 | Bootstrap prompt (zero-install path) | Shipped |
-| Install script | Planned (core agent) |
+| Install script | Shipped |
 | Stack-specific auditor profiles (Python, Swift, TypeScript, Rust) | Planned |
 | `--dry-run` mode: produce the phase plan without executing | Considering |
 | Harness state viewer (render `.harness/` as a status dashboard) | Considering |

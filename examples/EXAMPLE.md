@@ -120,7 +120,7 @@ source side-by-side, a comparison no automated test was making.
 
 The gate also produced genuine positives: numerical parity between the MLX
 port and the PyTorch reference was verified to approximately 1e-6 end-to-end
-(~430× inside tolerance). The harness reported both outcomes faithfully.
+(~430× inside the tolerance bound). The harness reported both outcomes faithfully.
 
 ---
 

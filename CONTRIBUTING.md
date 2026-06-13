@@ -10,8 +10,10 @@ gauntlet is a methodology first and a skill second. Contributions should make th
 
 - `skills/gauntlet/SKILL.md` - the Claude Code skill that activates the harness
 - `BOOTSTRAP-PROMPT.md` - the zero-install paste-and-go prompt
-- `install.sh` - the one-liner installer
+- `install.sh` / `uninstall.sh` / `Makefile` - one-line install, uninstall, and `make lint`
+- `examples/` - a worked walkthrough of a `/gauntlet` run
 - `docs/` - the philosophy, case studies, and design rationale
+- `.github/workflows/` - CI (shellcheck + skill/markdown checks) and the tag-triggered release
 - `.harness/` - git-excluded harness state (not committed)
 
 ---
