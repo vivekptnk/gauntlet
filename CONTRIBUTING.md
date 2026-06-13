@@ -37,6 +37,8 @@ Changes to the twelve rules or the six-phase sequence require a clear argument f
 
 Open an issue first. Describe the failure mode you're addressing (or challenging), what the current rule does, and what you'd change and why.
 
+`BOOTSTRAP-PROMPT.md` is the canonical statement of the twelve rules; `skills/gauntlet/SKILL.md`, `README.md`, and `docs/PHILOSOPHY.md` restate them and must be kept in sync. The MAINTAINER signoff lens checks this doc-to-doc consistency.
+
 ### Stack-specific auditor profiles
 
 The harness is stack-agnostic by design. Stack-specific knowledge (what to look for in a Python ML project, a Swift library, a TypeScript service) belongs in optional auditor profile files, not in the core rules. Contributions welcome - document what domain-specific checks the auditors should run for your stack.

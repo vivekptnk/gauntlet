@@ -27,12 +27,16 @@ for single specialists. Proceed phase by phase without asking permission; log, g
    `verification_contract`: build clean + CI-equivalent tests green + evaluator approval + docs
    updated; never delete entries, defer with reasons) and `progress.md` (append-only iteration log).
 2. **Baseline before anything.** Full build + full test suite; record exact counts and state.
-3. **Generator ≠ evaluator.** Producers never grade their own work. Findings get 2+ independent
-   skeptics prompted to REFUTE (majority rules). Fix/build clusters get separate judges grading:
+3. **Generator ≠ evaluator.** Producers never grade their own work. Every medium+ finding gets 2
+   independent skeptics prompted to REFUTE; on a 1-1 split, escalate to a 3rd (majority rules).
+   Low-severity nits are logged without a panel. Fix/build clusters get separate judges grading:
    root cause actually fixed (read code, not claims); regression test fails without the fix; no
    collateral damage or weakened tests; nothing silently dropped.
 4. **The gate is the CI invocation, verbatim** - never a filtered subset of "new" tests; a
-   modified class once hid the only red assertion. Full suite at major checkpoints.
+   modified class once hid the only red assertion. Full suite at major checkpoints, run from a
+   clean checkout (working-tree-green is not checkout-green; a `.gitignore` rule once excluded a
+   whole source package). If the repo has no CI yet, define a canonical gate command (full build +
+   full test + lint) during Recon, record it in `.harness/`, and treat it as CI-equivalent.
 5. **Prove tests can fail**: stash fix → red → restore → green, for every regression test.
    Disable masking features (auto-healing/compaction/retries) inside repro scenarios.
 6. **File ownership for parallel agents.** Concurrent agents get disjoint owned-file lists; new
@@ -47,11 +51,14 @@ for single specialists. Proceed phase by phase without asking permission; log, g
    build mode - debug numbers are not release numbers). Examples must signature-check.
 10. **Quarantine agent scratch** (repro files etc.) into `.harness/scratch/` immediately.
 11. **Final signoff panel** - three read-only lenses, each empowered to block ("I would not ship
-    this"): MAINTAINER (coherence, doc↔code truth, test discipline), ADOPTER (walk the README
+    this"): MAINTAINER (coherence; doc↔code and doc↔doc truth - the twelve rules read consistently
+    across SKILL/BOOTSTRAP/PHILOSOPHY/README; test discipline), ADOPTER (walk the README
     journey, verify load-bearing claims), RELEASER (CHANGELOG vs git log, version/tag story,
     read every CI workflow line-by-line). Fix blockers, re-gate, repeat until clean.
 12. **Report faithfully**, including your own mistakes. If agents die on rate/spend limits,
     inspect the tree before re-running - completed work is often on disk unreported; judge it.
+    If a task keeps failing the gate (~3 loops without progress), stop: log the blocker, defer it
+    in `feature-list.json` with a reason, and surface it rather than looping forever.
 
 ## Extending (optional)
 
@@ -63,7 +70,7 @@ the skill portable.
 
 ## Phase sequence (one workflow per phase; orchestrator stays in the loop between phases)
 
-- **A. Recon + baseline** → scope repo, read roadmap/docs/CI, full baseline, write `.harness/`.
+- **A. Recon + baseline** → scope repo, read roadmap/docs/CI (define a canonical gate command if no CI exists), full baseline, write `.harness/`.
 - **B. Audit wave** → 5-7 parallel auditors (algorithmic correctness, concurrency/safety,
   API+doc accuracy, test quality, CI/tooling, portfolio presentation; adapt dimensions to the
   stack) → adversarial verification → prioritized confirmed backlog in `.harness/`.
@@ -73,7 +80,7 @@ the skill portable.
   bounds asserted in tests (assert, don't print) + judges → gate → commit.
 - **E. Docs wave** → writers + dual-lens judges (claim-by-claim accuracy AND visual/voice
   polish; real demo output for visuals, honestly labeled) → gate → commit.
-- **F. Final loop** → full suite + lint + release build + warnings-as-errors + signoff panel →
+- **F. Final loop** → full suite + lint + release build + warnings-as-errors (from a clean checkout) + signoff panel →
   fix blockers → repeat F until zero blockers → finalize `.harness/`, final commit, declare.
 
 Begin with Phase A now.

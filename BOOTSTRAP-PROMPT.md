@@ -34,14 +34,18 @@ You own orchestration end-to-end. Use workflows/subagents as aggressively as use
      what changed, what was learned.
 2. BASELINE BEFORE ANYTHING. Run the full build + test suite and record the exact green/red state
    and test count before any change.
-3. GENERATOR ≠ EVALUATOR. Whoever produces work never grades it. Every finding gets independent
-   skeptical verifiers (2+, majority rules, prompted to REFUTE). Every fix/feature cluster gets a
+3. GENERATOR ≠ EVALUATOR. Whoever produces work never grades it. Every medium+ finding gets 2
+   independent skeptical verifiers prompted to REFUTE; on a 1-1 split, escalate to a 3rd (majority
+   rules). Low-severity nits are logged without a panel. Every fix/feature cluster gets a
    separate judge agent with concrete grading criteria: (a) root cause actually fixed - read the
    code, not the claim; (b) regression test exists and FAILS without the fix; (c) no collateral
    damage / weakened tests; (d) nothing silently dropped.
 4. THE GATE IS THE CI INVOCATION, VERBATIM. Never gate on "the new test classes" or a filtered
-   subset - run exactly what CI runs, plus the full suite at major checkpoints. (A modified test
-   class once hid the only red assertion from a filtered gate.)
+   subset - run exactly what CI runs, plus the full suite at major checkpoints, from a clean
+   checkout (working-tree-green is not checkout-green; a .gitignore rule once excluded a whole
+   source package). (A modified test class once hid the only red assertion from a filtered gate.)
+   If the repo has no CI yet, define a canonical gate command (full build + full test + lint)
+   during Recon, record it in .harness/, and treat it as CI-equivalent.
 5. PROVE TESTS CAN FAIL. For every regression test: stash the fix, run red, restore, run green.
    A test that passes on buggy code is not coverage. Beware of features that mask repros
    (auto-healing, auto-compaction, retries) - disable them explicitly in repro scenarios.
@@ -60,20 +64,24 @@ You own orchestration end-to-end. Use workflows/subagents as aggressively as use
 10. QUARANTINE AGENT SCRATCH. Auditors leave repro files in the tree; sweep them into
     `.harness/scratch/` immediately so builds stay clean.
 11. FINAL SIGNOFF PANEL. Before declaring done: three read-only reviewers with distinct lenses -
-    MAINTAINER (internal coherence, doc↔code truth, test discipline), ADOPTER (walk the README
+    MAINTAINER (internal coherence; doc↔code and doc↔doc truth - the twelve rules read consistently
+    across SKILL/BOOTSTRAP/PHILOSOPHY/README; test discipline), ADOPTER (walk the README
     journey, verify load-bearing claims, signature-check examples), RELEASER (CHANGELOG vs git
     log, version/tag story, read every CI workflow line-by-line as the only gate they get).
     A blocker = "I would not ship this." Fix all blockers and re-gate. Loop until zero blockers.
 12. REPORT FAITHFULLY. Failures get reported with output, including your own mistakes. When an
     agent run "fails" on limits, inspect the tree first - the work often finished before the
-    report could be filed; verify and judge it rather than re-running blindly.
+    report could be filed; verify and judge it rather than re-running blindly. If a task keeps
+    failing the gate (~3 loops without progress), stop: log the blocker, defer it in
+    feature-list.json with a reason, and surface it rather than looping forever.
 
 ## Phase sequence (each phase = one workflow; stay in the loop between phases)
 
 A. RECON+BASELINE: scope the repo, read roadmap/docs, full build+test baseline, write `.harness/`.
+   If the repo has no CI, define the canonical gate command (full build + full test + lint) here.
 B. AUDIT WAVE: 5-7 parallel auditor agents over dimensions (algorithmic correctness, concurrency/
    safety, API+doc accuracy, test quality, CI/tooling, portfolio presentation) → every medium+
-   finding through 2 adversarial verifiers → prioritized confirmed backlog saved to `.harness/`.
+   finding through 2 adversarial verifiers (a 3rd on a split) → prioritized confirmed backlog saved to `.harness/`.
 C. FIX WAVES: critical/high first (orchestrator may fix the critical inline for precision),
    then file-disjoint fixer clusters + judges. Gate. Commit.
 D. BUILD WAVE: remaining roadmap features, each with design-doc/ADR discipline, tests asserting

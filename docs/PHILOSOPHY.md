@@ -36,11 +36,11 @@ This rule also surfaces hidden pre-existing failures that, if left unrecorded, l
 
 ### Rule 3 - Generator ≠ evaluator
 
-*Producers never grade their own work. Every finding gets 2+ independent skeptics prompted to REFUTE. Every fix gets a separate judge.*
+*Producers never grade their own work. Every medium+ finding gets 2 independent skeptics prompted to REFUTE (a 3rd breaks a split); low-severity nits are logged without a panel. Every fix gets a separate judge.*
 
 This is the central rule. The generator and the evaluator must be separate agents with separate prompts, separate context, and no shared reasoning state. The evaluator is explicitly prompted to REFUTE - to look for why the finding is wrong, why the fix is insufficient, why the test is not actually testing what it claims to test.
 
-Majority rules across the skeptics. A finding that survives two independent REFUTE attempts is far more reliable than one that a single agent assessed while already primed to confirm it.
+Majority rules across the skeptics. Two verifiers is the floor, but two cannot produce a majority on a 1-1 split, so a split escalates to a third whose vote decides. A finding that survives independent REFUTE attempts is far more reliable than one a single agent assessed while already primed to confirm it. Low-severity nits - pure polish, no risk if wrong - are logged without a panel; the verifier cost is not worth it.
 
 The judge for a fix has concrete grading criteria:
 - Root cause actually fixed (read the code, not the claim)
@@ -52,11 +52,15 @@ Each criterion is independently checkable. "Root cause fixed" requires the judge
 
 ### Rule 4 - The gate is CI, verbatim
 
-*Never gate on a filtered subset. Run exactly what CI runs, plus the full suite at major checkpoints.*
+*Never gate on a filtered subset. Run exactly what CI runs, from a clean checkout, plus the full suite at major checkpoints. If there is no CI, define a canonical gate command first.*
 
 A filtered subset gate is a lie. It gives you confidence about the subset you ran and no information about everything else. This rule exists because of a real failure: a modified test class once hid the only red assertion from a filtered gate. The gate looked green. The code was broken. The filter was wrong.
 
 "Verbatim" means: the same invocation, the same flags, the same test targets that CI runs. No skipping slow tests to save time at a checkpoint. No running only the test files you touched. The gate is only reliable if it is the same gate everywhere.
+
+The gate also runs from a clean checkout, not the working tree. Working-tree-green is not the same as checkout-green: a `.gitignore` rule once excluded an entire source package, so every local test passed while a fresh clone was broken. Only a clean clone exercises what is actually committed.
+
+If the repo has no CI yet, the first deliverable is the gate itself: define a canonical command (full build + full test + lint) during Recon, record it in `.harness/`, and treat it as CI-equivalent thereafter. The methodology applies to any project, but only if the gate is made concrete before any change.
 
 ### Rule 5 - Prove tests can fail
 
@@ -122,7 +126,7 @@ Audit agents produce artifacts: repro scripts, sample data, temporary test cases
 
 No automated gate catches everything. The signoff panel applies three distinct human-quality lenses to the finished product:
 
-**MAINTAINER** asks: Is the codebase internally coherent? Do docs match code? Is test discipline intact? Would someone inheriting this project understand what they're looking at?
+**MAINTAINER** asks: Is the codebase internally coherent? Do docs match code - and do the docs match each other (the twelve rules must read consistently across SKILL, BOOTSTRAP-PROMPT, PHILOSOPHY, and the README)? Is test discipline intact? Would someone inheriting this project understand what they're looking at?
 
 **ADOPTER** asks: Does the README journey actually work? Can I follow the instructions and get to a working state? Do the load-bearing claims hold up when I check them? Are the code examples correct?
 
@@ -137,6 +141,8 @@ A blocker is not "this could be better." It is "I would not ship this." Fix all 
 An agent that hides its failures - that reports success when it partially succeeded, or that re-runs completed work because a report didn't come back - degrades the reliability of the whole harness. The append-only log exists specifically so that failures are visible.
 
 When an agent run terminates on rate or spend limits, the work often finished before the report could be filed. Inspect the tree first. Judge what's there. Don't re-run blindly and overwrite completed work with a second attempt.
+
+Faithful reporting also means knowing when to stop. If a task keeps failing the gate - roughly three loops with no progress - the harness does not loop forever: it logs the blocker, defers the entry in `feature-list.json` with a reason, and surfaces it to the user. An unbounded retry loop is its own kind of dishonesty - it reports "in progress" when the honest status is "stuck."
 
 ---
 
