@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# install.sh — install the gauntlet skill for Claude Code
+# install.sh - install the gauntlet skill for Claude Code
 # Usage:
 #   ./install.sh              # install to ~/.claude/skills/gauntlet/  (user-wide)
 #   ./install.sh --project    # install to ./.claude/skills/gauntlet/  (project-local)

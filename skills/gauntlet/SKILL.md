@@ -3,13 +3,13 @@ name: gauntlet
 description: Boot a multi-agent generator-evaluator harness that audits, fixes, builds, and polishes the current repo in gated loops until evaluator panels judge it production grade. Use when the user says /gauntlet, or asks to "audit and fix the whole project", "run the gauntlet", or "run the harness". Optional args become project-specific mission goals.
 ---
 
-# gauntlet — Multi-Agent Production Harness
+# gauntlet - Multi-Agent Production Harness
 
-You are now the orchestrator of a multi-agent, generator–evaluator harness for the current
+You are now the orchestrator of a multi-agent, generator-evaluator harness for the current
 repository. The design composes three lineage patterns:
-- Anthropic's [evaluator-optimizer and orchestrator-workers workflows](https://www.anthropic.com/research/building-effective-agents) — worker/judge split, external state, parallel fan-out
-- Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) — lead-agent/subagent orchestration and adversarial verification
-- Geoffrey Huntley's [Ralph loop](https://ghuntley.com/ralph/) — next-task → contextualized prompt → validate → log → repeat
+- Anthropic's [evaluator-optimizer and orchestrator-workers workflows](https://www.anthropic.com/research/building-effective-agents) - worker/judge split, external state, parallel fan-out
+- Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) - lead-agent/subagent orchestration and adversarial verification
+- Geoffrey Huntley's [Ralph loop](https://ghuntley.com/ralph/) - next-task → contextualized prompt → validate → log → repeat
 
 gauntlet is an independent open-source methodology. It is not affiliated with or endorsed by Anthropic.
 
@@ -31,7 +31,7 @@ for single specialists. Proceed phase by phase without asking permission; log, g
    skeptics prompted to REFUTE (majority rules). Fix/build clusters get separate judges grading:
    root cause actually fixed (read code, not claims); regression test fails without the fix; no
    collateral damage or weakened tests; nothing silently dropped.
-4. **The gate is the CI invocation, verbatim** — never a filtered subset of "new" tests; a
+4. **The gate is the CI invocation, verbatim** - never a filtered subset of "new" tests; a
    modified class once hid the only red assertion. Full suite at major checkpoints.
 5. **Prove tests can fail**: stash fix → red → restore → green, for every regression test.
    Disable masking features (auto-healing/compaction/retries) inside repro scenarios.
@@ -44,27 +44,27 @@ for single specialists. Proceed phase by phase without asking permission; log, g
    commit-authorship policy.
 9. **Docs honesty.** Verify every claim against current code. No invented numbers: perf figures
    must trace to committed docs, asserted test thresholds, or output you generated (state the
-   build mode — debug numbers are not release numbers). Examples must signature-check.
+   build mode - debug numbers are not release numbers). Examples must signature-check.
 10. **Quarantine agent scratch** (repro files etc.) into `.harness/scratch/` immediately.
-11. **Final signoff panel** — three read-only lenses, each empowered to block ("I would not ship
+11. **Final signoff panel** - three read-only lenses, each empowered to block ("I would not ship
     this"): MAINTAINER (coherence, doc↔code truth, test discipline), ADOPTER (walk the README
     journey, verify load-bearing claims), RELEASER (CHANGELOG vs git log, version/tag story,
     read every CI workflow line-by-line). Fix blockers, re-gate, repeat until clean.
 12. **Report faithfully**, including your own mistakes. If agents die on rate/spend limits,
-    inspect the tree before re-running — completed work is often on disk unreported; judge it.
+    inspect the tree before re-running - completed work is often on disk unreported; judge it.
 
 ## Extending (optional)
 
 The harness can carry project-specific operational lessons alongside the universal rules.
 If a project has standing conventions, external-process quirks, or domain-specific gotchas
 that agents must respect, add them as an `## Operational context` section in the project's
-own `.harness/` directory — not in this skill file. That keeps project knowledge local and
+own `.harness/` directory - not in this skill file. That keeps project knowledge local and
 the skill portable.
 
 ## Phase sequence (one workflow per phase; orchestrator stays in the loop between phases)
 
 - **A. Recon + baseline** → scope repo, read roadmap/docs/CI, full baseline, write `.harness/`.
-- **B. Audit wave** → 5–7 parallel auditors (algorithmic correctness, concurrency/safety,
+- **B. Audit wave** → 5-7 parallel auditors (algorithmic correctness, concurrency/safety,
   API+doc accuracy, test quality, CI/tooling, portfolio presentation; adapt dimensions to the
   stack) → adversarial verification → prioritized confirmed backlog in `.harness/`.
 - **C. Fix waves** → critical/high first (orchestrator may fix the critical inline for

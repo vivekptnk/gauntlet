@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="phases-title phases-desc">
-  <title id="phases-title">gauntlet phase sequence A–F</title>
+  <title id="phases-title">gauntlet phase sequence A-F</title>
   <desc id="phases-desc">
     Six-phase sequence: A Recon+Baseline, B Audit Wave, C Fix Waves, D Build Wave,
     E Docs Wave, F Final Signoff. The orchestrator loops between phases, gating at
@@ -42,7 +42,7 @@
   <polygon points="58,90 62,82 66,90" fill="#48484a"/>
 
   <!-- ─────────────────────────────────────────────────
-       Phase nodes — 6 boxes in a row, y-center = 180
+       Phase nodes - 6 boxes in a row, y-center = 180
        Box width=96, height=110, gap=8 between boxes
        Total span: 6*96 + 5*8 = 576 + 40 = 616
        Left margin: (760-616)/2 = 72
@@ -68,7 +68,7 @@
   <text class="ph-letter" x="204" y="152" text-anchor="middle" fill="#BF5AF2">B</text>
   <text class="ph-name"   x="204" y="170" text-anchor="middle">Audit</text>
   <text class="ph-name"   x="204" y="184" text-anchor="middle">Wave</text>
-  <text class="ph-sub"    x="204" y="200" text-anchor="middle">5–7 parallel</text>
+  <text class="ph-sub"    x="204" y="200" text-anchor="middle">5-7 parallel</text>
   <text class="ph-sub"    x="204" y="213" text-anchor="middle">auditor agents</text>
   <text class="ph-sub"    x="204" y="226" text-anchor="middle">adversarial verify</text>
 
@@ -126,7 +126,7 @@
 
   <!-- ── Signoff panel legend ───────────────────────── -->
   <rect x="24" y="248" width="712" height="60" rx="8" fill="#0d0d0f" stroke="#2c2c2e" stroke-width="1"/>
-  <text class="ph-name" x="380" y="268" text-anchor="middle">Final Signoff Panel — three read-only lenses, each empowered to block</text>
+  <text class="ph-name" x="380" y="268" text-anchor="middle">Final Signoff Panel - three read-only lenses, each empowered to block</text>
   <text class="ph-sub"  x="170" y="290" text-anchor="middle">MAINTAINER</text>
   <text class="ph-sub"  x="170" y="302" text-anchor="middle" fill="#636366">coherence · doc↔code truth · test discipline</text>
   <text class="ph-sub"  x="380" y="290" text-anchor="middle">ADOPTER</text>

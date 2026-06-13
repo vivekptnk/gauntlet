@@ -43,7 +43,7 @@
        Col A  GENERATOR  x=60  w=160
        Col B  EVALUATOR  x=300 w=160
        Col C  GATE       x=500 w=120
-       Col D  COMMIT     x=660 w=80 (overlaps right edge) — shift left
+       Col D  COMMIT     x=660 w=80 (overlaps right edge) - shift left
        Vertical center: y=210
   ─────────────────────────────────────────────────── -->
 
@@ -113,12 +113,12 @@
   <polygon points="484,206 492,210 484,214" fill="#48484a"/>
   <text class="lbl-edge" x="470" y="205" text-anchor="middle">findings</text>
 
-  <!-- Gate → Commit (pass — green) -->
+  <!-- Gate → Commit (pass - green) -->
   <path class="arrow-acc" d="M 580 210 L 622 210"/>
   <polygon points="622,206 630,210 622,214" fill="#30D158"/>
   <text class="lbl-edge" x="601" y="205" text-anchor="middle" fill="#30D158">pass</text>
 
-  <!-- Gate → Generator (fail — red dashed, arcs back under) -->
+  <!-- Gate → Generator (fail - red dashed, arcs back under) -->
   <path class="arrow-rej" d="M 534 272 Q 534 370 370 370 Q 200 370 130 370 L 130 284"/>
   <polygon points="126,284 130,276 134,284" fill="#FF453A"/>
   <text class="lbl-edge" x="370" y="388" text-anchor="middle" fill="#FF453A">fail → back to generators</text>

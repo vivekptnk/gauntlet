@@ -2,17 +2,17 @@
 
 ## Mission
 
-gauntlet is a methodology first and a skill second. Contributions should make the harness more reliable, more honest, or more useful — not just larger.
+gauntlet is a methodology first and a skill second. Contributions should make the harness more reliable, more honest, or more useful - not just larger.
 
 ---
 
 ## What this repo is
 
-- `skills/gauntlet/SKILL.md` — the Claude Code skill that activates the harness
-- `BOOTSTRAP-PROMPT.md` — the zero-install paste-and-go prompt
-- `install.sh` — the one-liner installer
-- `docs/` — the philosophy, case studies, and design rationale
-- `.harness/` — git-excluded harness state (not committed)
+- `skills/gauntlet/SKILL.md` - the Claude Code skill that activates the harness
+- `BOOTSTRAP-PROMPT.md` - the zero-install paste-and-go prompt
+- `install.sh` - the one-liner installer
+- `docs/` - the philosophy, case studies, and design rationale
+- `.harness/` - git-excluded harness state (not committed)
 
 ---
 
@@ -37,7 +37,7 @@ Open an issue first. Describe the failure mode you're addressing (or challenging
 
 ### Stack-specific auditor profiles
 
-The harness is stack-agnostic by design. Stack-specific knowledge (what to look for in a Python ML project, a Swift library, a TypeScript service) belongs in optional auditor profile files, not in the core rules. Contributions welcome — document what domain-specific checks the auditors should run for your stack.
+The harness is stack-agnostic by design. Stack-specific knowledge (what to look for in a Python ML project, a Swift library, a TypeScript service) belongs in optional auditor profile files, not in the core rules. Contributions welcome - document what domain-specific checks the auditors should run for your stack.
 
 ### Case studies
 
@@ -86,9 +86,9 @@ Before submitting:
 
 ### What reviewers check
 
-1. **Correctness** — Does the change do what the description says?
-2. **Honesty** — Are all claims traceable to real evidence?
-3. **Methodology integrity** — Does the change make the harness more reliable, or just more complicated?
+1. **Correctness** - Does the change do what the description says?
+2. **Honesty** - Are all claims traceable to real evidence?
+3. **Methodology integrity** - Does the change make the harness more reliable, or just more complicated?
 
 ---
 

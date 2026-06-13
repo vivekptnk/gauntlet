@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# uninstall.sh — remove the gauntlet skill
+# uninstall.sh - remove the gauntlet skill
 # Usage:
 #   ./uninstall.sh              # remove from ~/.claude/skills/gauntlet/
 #   ./uninstall.sh --project    # remove from ./.claude/skills/gauntlet/
@@ -41,7 +41,7 @@ fi
 # Remove
 # ---------------------------------------------------------------------------
 if [ ! -d "$TARGET_DIR" ]; then
-  printf '[gauntlet] Nothing to remove — %s does not exist.\n' "$TARGET_DIR"
+  printf '[gauntlet] Nothing to remove - %s does not exist.\n' "$TARGET_DIR"
   exit 0
 fi
 

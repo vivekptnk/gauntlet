@@ -20,13 +20,13 @@ Pure black `#000000`, corner radius 28 (logo) / 20 (diagrams). Margins ≥ 24 px
 | **Accent** | `#0A84FF` | Live gate chevron, traveling token, pass arrows, F-phase border |
 | Pass / green | `#30D158` | Accept arrows, commit box border, D-phase letter |
 | Reject / red | `#FF453A` | Fail-back arrows (dashed) |
-| Purple | `#BF5AF2` | B-phase letter (audit — adversarial) |
+| Purple | `#BF5AF2` | B-phase letter (audit - adversarial) |
 | Amber | `#FF9F0A` | C-phase letter (fix waves) |
 | Sky | `#64D2FF` | E-phase letter (docs wave) |
 
 Accent is one per asset unless semantics demand distinction. Secondary accents (green/red)
 carry explicit pass/fail semantics in loop.svg. Phase letters use distinct hues to aid
-scanning — not decoration.
+scanning - not decoration.
 
 ## Typography
 
@@ -47,7 +47,7 @@ When a future maintainer regenerates these assets with the CoreText tool, replac
 
 ## Motion
 
-One primary animation per asset. 7–9 s loop, `cubic-bezier(0.4, 0, 0.2, 1)` easing.
+One primary animation per asset. 7-9 s loop, `cubic-bezier(0.4, 0, 0.2, 1)` easing.
 
 | Asset | Animation | Technique |
 |---|---|---|
@@ -61,11 +61,11 @@ including GitHub's SVG renderer.
 
 ## Shape vocabulary
 
-- **Chevron gate** (`logo.svg`): the defining mark — a pointed `>` path the traveler must
+- **Chevron gate** (`logo.svg`): the defining mark - a pointed `>` path the traveler must
   pass through. Three gates in sequence; the rightmost is live (accent-colored).
 - **Diamond gate** (`phases.svg`): small rotated square between phase nodes indicating a
   go/no-go gate transition.
-- **Rounded rectangle boxes** (r=10–12): agent/phase containers.
+- **Rounded rectangle boxes** (r=10-12): agent/phase containers.
 - **Polygon arrowheads**: 3-point fills on edge endpoints, color-coded by edge type.
 
 ## Hygiene
