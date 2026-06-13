@@ -88,7 +88,7 @@ During training, the missing dropout would corrupt training dynamics. The traine
 
 Beyond the four caught bugs, the harness also confirmed the work that was correct:
 
-Numerical parity to the PyTorch reference was verified to approximately 1e-6. End-to-end results across the full policy were within approximately 430× of tolerance - all inside spec. The parity was real and measured, not assumed.
+Numerical parity to the PyTorch reference was verified to approximately 1e-6. End-to-end results across the full policy were ~430× inside the tolerance bound - comfortably within spec. The parity was real and measured, not assumed.
 
 The gate held the bar: it caught the failures and confirmed the successes. Both halves matter.
 

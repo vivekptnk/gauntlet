@@ -10,8 +10,10 @@ gauntlet is a methodology first and a skill second. Contributions should make th
 
 - `skills/gauntlet/SKILL.md` - the Claude Code skill that activates the harness
 - `BOOTSTRAP-PROMPT.md` - the zero-install paste-and-go prompt
-- `install.sh` - the one-liner installer
+- `install.sh` / `uninstall.sh` / `Makefile` - one-line install, uninstall, and `make lint`
+- `examples/` - a worked walkthrough of a `/gauntlet` run
 - `docs/` - the philosophy, case studies, and design rationale
+- `.github/workflows/` - CI (shellcheck + skill/markdown checks) and the tag-triggered release
 - `.harness/` - git-excluded harness state (not committed)
 
 ---
@@ -34,6 +36,8 @@ There is no build step. The skill is a Markdown file. Test it by installing and 
 Changes to the twelve rules or the six-phase sequence require a clear argument for why the change makes the harness more reliable. The rules exist because each addresses a specific, real failure mode. Removing or weakening a rule requires demonstrating that the failure mode it addresses is either not real or is better addressed another way.
 
 Open an issue first. Describe the failure mode you're addressing (or challenging), what the current rule does, and what you'd change and why.
+
+`BOOTSTRAP-PROMPT.md` is the canonical statement of the twelve rules; `skills/gauntlet/SKILL.md`, `README.md`, and `docs/PHILOSOPHY.md` restate them and must be kept in sync. The MAINTAINER signoff lens checks this doc-to-doc consistency.
 
 ### Stack-specific auditor profiles
 

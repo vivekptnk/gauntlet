@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="gauntlet - a shield icon split into generator (left, blue) and evaluator (right, green) halves, connected by a gated loop arrow" width="820" />
+  <img src="docs/assets/logo.svg" alt="gauntlet - the wordmark beside three chevron gates a token passes through, the rightmost gate live in blue" width="820" />
 </p>
 <p align="center">
   A multi-agent generator-evaluator harness for Claude Code - it audits, fixes, builds, and hardens a repo in gated loops until adversarial judges sign off.
@@ -30,7 +30,7 @@ It separates the agent that produces work from the agents that judge it, runs ev
 
 | Mechanism | What It Does |
 |-----------|-------------|
-| **Generator ≠ Evaluator** | Producers never grade their own work. Every finding gets 2+ independent skeptics prompted to REFUTE. |
+| **Generator ≠ Evaluator** | Producers never grade their own work. Every medium+ finding gets 2 independent skeptics prompted to REFUTE (a 3rd breaks a split). |
 | **The gate is CI, verbatim** | No filtered subsets, no "just the new tests." Full suite at every major checkpoint - because a modified test class once hid the only red assertion. |
 | **Prove tests can fail** | Every regression test must go red with the fix stashed. A test that passes on broken code is not coverage. |
 | **File ownership for parallel agents** | Concurrent agents get disjoint file lists. No mid-flight commits. No partial-edit sweeps. |
@@ -56,7 +56,7 @@ It separates the agent that produces work from the agents that judge it, runs ev
 
 **Generator ≠ Evaluator**<br/>
 Producers never grade their work.<br/>
-Every finding gets 2+ adversarial<br/>skeptics prompted to REFUTE.
+Every medium+ finding gets 2 adversarial<br/>skeptics; a 3rd breaks a split.
 
 </td>
 <td align="center" width="33%">
@@ -123,7 +123,7 @@ cp skills/gauntlet/SKILL.md ~/.claude/skills/gauntlet/
 
 ### Zero-install: Bootstrap prompt
 
-No Claude Code skill infrastructure needed. Open `BOOTSTRAP-PROMPT.md`, fill the `<ADD PROJECT-SPECIFIC GOALS HERE>` slot, and paste the whole thing into a fresh Claude Code session in your target repo. The orchestrator self-organizes from there.
+No Claude Code skill infrastructure needed. Open `BOOTSTRAP-PROMPT.md`, fill the `<ADD PROJECT GOALS ...>` slot, and paste the whole thing into a fresh Claude Code session in your target repo. The orchestrator self-organizes from there.
 
 ---
 
@@ -156,7 +156,7 @@ The orchestrator reads your repo, writes `.harness/`, and proceeds through all s
 | Phase | Name | What Happens |
 |-------|------|-------------|
 | **A** | Recon + Baseline | Scope the repo, read roadmap and CI config, run the full build and test suite, record exact counts. Write `.harness/feature-list.json` and `progress.md`. |
-| **B** | Audit Wave | 5-7 parallel auditors across dimensions (algorithmic correctness, concurrency/safety, API+doc accuracy, test quality, CI/tooling, portfolio presentation). Every medium+ finding goes through 2 adversarial verifiers. Confirmed backlog saved to `.harness/`. |
+| **B** | Audit Wave | 5-7 parallel auditors across dimensions (algorithmic correctness, concurrency/safety, API+doc accuracy, test quality, CI/tooling, portfolio presentation). Every medium+ finding goes through 2 adversarial verifiers (a 3rd on a split). Confirmed backlog saved to `.harness/`. |
 | **C** | Fix Waves | Critical/high issues first (orchestrator may fix critical ones inline for precision), then file-disjoint fixer clusters + judges. Gate. Commit at verified checkpoints. |
 | **D** | Build Wave | Remaining roadmap features, each with design-doc discipline. Acceptance bounds asserted in tests (assert, don't print). Judges verify. Gate. Commit. |
 | **E** | Docs Wave | Writers + dual-lens judges running both lenses simultaneously: claim-by-claim accuracy AND visual/voice polish. Real output for visuals, honestly labeled. Gate. Commit. |
@@ -164,7 +164,7 @@ The orchestrator reads your repo, writes `.harness/`, and proceeds through all s
 
 ### The gated loop
 
-Each phase ends with a gate. The gate is the CI invocation, run verbatim - never a filtered subset of tests, never just the new test classes. The orchestrator logs every iteration to `progress.md` (append-only) and does not move to the next phase until the gate is clean. The final signoff panel adds a human-quality check: three read-only reviewers, each with veto power, before declaring done.
+Each phase ends with a gate. The gate is the CI invocation, run verbatim from a clean checkout - never a filtered subset of tests, never just the new test classes. The orchestrator logs every iteration to `progress.md` (append-only) and does not move to the next phase until the gate is clean. The final signoff panel adds a human-quality check: three read-only reviewers, each with veto power, before declaring done.
 
 ---
 
@@ -184,7 +184,7 @@ The clearest proof the gate discipline matters comes from that MLX port: a PyTor
 
 4. A train-time-only model bug: the ported attention had no dropout - invisible to every passing numerical-parity test (all run in eval mode) but would corrupt training dynamics. Caught by an architecture-fidelity judge reading the port against the reference source side-by-side.
 
-**What the harness confirmed:** numerical parity to the PyTorch reference was verified to ~1e-6 (end-to-end results within ~430× tolerance, all inside spec). The gate held the bar.
+**What the harness confirmed:** numerical parity to the PyTorch reference was verified to ~1e-6 (end-to-end results ~430× inside the tolerance bound, comfortably within spec). The gate held the bar.
 
 Full story: [docs/CASE-STUDY.md](docs/CASE-STUDY.md)
 
@@ -208,7 +208,7 @@ gauntlet is an independent open-source methodology. It is not affiliated with or
 |------|--------|
 | Core harness skill (`/gauntlet`) | Shipped |
 | Bootstrap prompt (zero-install path) | Shipped |
-| Install script | Planned (core agent) |
+| Install script | Shipped |
 | Stack-specific auditor profiles (Python, Swift, TypeScript, Rust) | Planned |
 | `--dry-run` mode: produce the phase plan without executing | Considering |
 | Harness state viewer (render `.harness/` as a status dashboard) | Considering |
