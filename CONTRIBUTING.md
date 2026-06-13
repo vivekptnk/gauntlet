@@ -1,0 +1,107 @@
+# Contributing to gauntlet
+
+## Mission
+
+gauntlet is a methodology first and a skill second. Contributions should make the harness more reliable, more honest, or more useful — not just larger.
+
+---
+
+## What this repo is
+
+- `skills/gauntlet/SKILL.md` — the Claude Code skill that activates the harness
+- `BOOTSTRAP-PROMPT.md` — the zero-install paste-and-go prompt
+- `install.sh` — the one-liner installer
+- `docs/` — the philosophy, case studies, and design rationale
+- `.harness/` — git-excluded harness state (not committed)
+
+---
+
+## Development setup
+
+```bash
+git clone https://github.com/vivekptnk/gauntlet.git
+cd gauntlet
+```
+
+There is no build step. The skill is a Markdown file. Test it by installing and running `/gauntlet` in a Claude Code session against a real repo.
+
+---
+
+## Contribution types
+
+### Methodology changes (high bar)
+
+Changes to the twelve rules or the six-phase sequence require a clear argument for why the change makes the harness more reliable. The rules exist because each addresses a specific, real failure mode. Removing or weakening a rule requires demonstrating that the failure mode it addresses is either not real or is better addressed another way.
+
+Open an issue first. Describe the failure mode you're addressing (or challenging), what the current rule does, and what you'd change and why.
+
+### Stack-specific auditor profiles
+
+The harness is stack-agnostic by design. Stack-specific knowledge (what to look for in a Python ML project, a Swift library, a TypeScript service) belongs in optional auditor profile files, not in the core rules. Contributions welcome — document what domain-specific checks the auditors should run for your stack.
+
+### Case studies
+
+If you've run gauntlet on a project and it caught something real, that's valuable evidence. Case studies are honest and specific: describe the bug class, why local checks missed it, and how the gate caught it. No invented numbers. No claims you can't trace to real output.
+
+### Documentation
+
+Corrections to factual claims are always welcome. Improvements to clarity are welcome. Do not add claims that cannot be verified.
+
+---
+
+## Code style
+
+The skill and bootstrap prompt are written in Markdown. Keep them clean and readable. No padding. No hedging language. State things directly.
+
+Commit messages follow conventional format:
+
+```
+feat: add Python ML auditor profile
+fix: correct phase B description
+docs: expand Rule 3 rationale in PHILOSOPHY.md
+chore: update install script for zsh compatibility
+```
+
+---
+
+## Pull request process
+
+### Branch naming
+
+```
+feat/{short-description}     # New functionality or profiles
+fix/{short-description}      # Corrections
+docs/{short-description}     # Documentation only
+chore/{short-description}    # Maintenance
+```
+
+### PR checklist
+
+Before submitting:
+
+- [ ] The change addresses a real, specific problem
+- [ ] No invented numbers or unverifiable claims added
+- [ ] Existing docs remain accurate after the change
+- [ ] Commit messages are accurate
+
+### What reviewers check
+
+1. **Correctness** — Does the change do what the description says?
+2. **Honesty** — Are all claims traceable to real evidence?
+3. **Methodology integrity** — Does the change make the harness more reliable, or just more complicated?
+
+---
+
+## Reporting issues
+
+If the harness misses a real defect class, or if a rule causes false confidence, open an issue with:
+
+- The failure mode (concrete and specific)
+- Which rule or phase is implicated
+- Evidence: what the harness reported vs. what was actually true
+
+---
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the MIT License.

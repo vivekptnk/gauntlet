@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">gauntlet</title>
+  <desc id="logo-desc">gauntlet — a gated generator-evaluator harness for production-grade repositories</desc>
+
+  <style>
+    /* Sanctioned exception: wordmark uses system-ui stack (no CoreText tool available);
+       all chrome text and mark geometry is drawn as paths below. */
+    .wm-primary   { font: 600 72px/1 -apple-system, BlinkMacSystemFont, "SF Pro Display", ui-sans-serif, system-ui, sans-serif; fill: #f5f5f7; letter-spacing: -2px; }
+    .wm-tag       { font: 400 18px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text",    ui-sans-serif, system-ui, sans-serif; fill: #86868b; letter-spacing: 0.2px; }
+
+    /* Gate pulse — the inner chevron ring breathes once per cycle */
+    .gate-ring {
+      animation: gate-breathe 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-origin: 136px 120px;
+    }
+    @keyframes gate-breathe {
+      0%,  35% { opacity: 0.30; transform: scale(0.90); }
+      55%, 75% { opacity: 1.00; transform: scale(1.00); }
+      100%     { opacity: 0.30; transform: scale(0.90); }
+    }
+
+    /* Traveling dot — agent token moving through the loop path */
+    .traveler-dot { fill: #0A84FF; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="880" height="240" rx="28" fill="#000000"/>
+
+  <!-- ═══════════════════════════════════════
+       MARK (left ~0–240): a gauntlet of gates
+       Three chevron-gates the token must pass.
+       ══════════════════════════════════════= -->
+
+  <!-- Gate tracks — hairline rails -->
+  <!-- Top rail -->
+  <path stroke="#2c2c2e" stroke-width="1" fill="none"
+        d="M 48 80  L 96 80  L 120 80"/>
+  <!-- Bottom rail -->
+  <path stroke="#2c2c2e" stroke-width="1" fill="none"
+        d="M 48 160 L 96 160 L 120 160"/>
+  <!-- Center spine -->
+  <path stroke="#2c2c2e" stroke-width="1" fill="none"
+        d="M 48 120 L 200 120"/>
+
+  <!-- Gate 1 (leftmost, dim) -->
+  <path stroke="#48484a" stroke-width="1.5" stroke-linejoin="round" fill="none"
+        d="M 72 92 L 92 120 L 72 148"/>
+
+  <!-- Gate 2 (mid, slightly brighter) -->
+  <path stroke="#636366" stroke-width="1.5" stroke-linejoin="round" fill="none"
+        d="M 108 92 L 128 120 L 108 148"/>
+
+  <!-- Gate 3 (rightmost, accent — the live gate) -->
+  <g class="gate-ring">
+    <path stroke="#0A84FF" stroke-width="2" stroke-linejoin="round" fill="none"
+          d="M 148 88 L 172 120 L 148 152"/>
+    <!-- Gate glow halo -->
+    <path stroke="#0A84FF" stroke-width="8" stroke-linejoin="round" fill="none" opacity="0.12"
+          d="M 148 88 L 172 120 L 148 152"/>
+  </g>
+
+  <!-- Entry node -->
+  <circle cx="48" cy="120" r="4" fill="#48484a"/>
+  <!-- Pass node — exit after final gate -->
+  <circle cx="200" cy="120" r="4" fill="#0A84FF" opacity="0.8"/>
+
+  <!-- Traveling token: agent moving left-to-right through the three gates -->
+  <circle r="3" class="traveler-dot">
+    <animateMotion dur="8s" repeatCount="indefinite"
+      keyPoints="0;0;0.28;0.55;0.85;1;1"
+      keyTimes="0;0.08;0.32;0.56;0.78;0.92;1"
+      calcMode="spline"
+      keySplines="0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1"
+      path="M 48 120 L 80 120 L 92 120 L 120 120 L 128 120 L 172 120 L 200 120"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite"
+      values="0;0;1;1;1;1;0;0"
+      keyTimes="0;0.06;0.14;0.55;0.84;0.90;0.95;1"/>
+  </circle>
+
+  <!-- ═══════════════════════════════════════
+       WORDMARK + TAGLINE (right of mark)
+       ══════════════════════════════════════= -->
+
+  <!-- Primary wordmark -->
+  <text class="wm-primary" x="240" y="142">gauntlet</text>
+
+  <!-- Tagline -->
+  <text class="wm-tag" x="242" y="174">gated generator-evaluator harness</text>
+
+</svg>

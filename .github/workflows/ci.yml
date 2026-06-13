@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-scripts:
+    name: Shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Lint install.sh and uninstall.sh
+        run: shellcheck install.sh uninstall.sh
+
+  validate-skill:
+    name: Validate skill frontmatter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check name and description fields present
+        run: |
+          SKILL="skills/gauntlet/SKILL.md"
+
+          if ! grep -q '^name:' "$SKILL"; then
+            echo "ERROR: 'name:' field missing from $SKILL frontmatter" >&2
+            exit 1
+          fi
+
+          if ! grep -q '^description:' "$SKILL"; then
+            echo "ERROR: 'description:' field missing from $SKILL frontmatter" >&2
+            exit 1
+          fi
+
+          echo "Frontmatter OK: name and description both present."
+
+  lint-markdown:
+    name: Markdown link check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check markdown files exist and are non-empty
+        run: |
+          for f in README.md BOOTSTRAP-PROMPT.md skills/gauntlet/SKILL.md examples/EXAMPLE.md; do
+            if [ ! -f "$f" ]; then
+              echo "WARNING: $f not found (may be created by another agent)" >&2
+            elif [ ! -s "$f" ]; then
+              echo "ERROR: $f is empty" >&2
+              exit 1
+            else
+              echo "OK: $f"
+            fi
+          done

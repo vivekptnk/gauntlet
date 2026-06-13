@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="loop-title loop-desc">
+  <title id="loop-title">gauntlet loop diagram</title>
+  <desc id="loop-desc">
+    The gated generator-evaluator loop: Generator agents produce work; independent Evaluator
+    judges are prompted to REFUTE; a hard Gate (full CI verbatim + prove-tests-can-fail)
+    decides pass or fail. Pass commits to git with .harness/ external state; fail routes back
+    to generators.
+  </desc>
+
+  <style>
+    /* Sanctioned exception: diagram labels use system-ui stack (no CoreText tool).
+       Declared per DESIGN.md sanctioned-exception policy. */
+    .lbl-title  { font: 600 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; fill: #f5f5f7; }
+    .lbl-sub    { font: 400 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; fill: #86868b; }
+    .lbl-gate   { font: 700 13px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; fill: #f5f5f7; letter-spacing: 0.5px; }
+    .lbl-edge   { font: 400 11px -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; fill: #636366; }
+    .lbl-state  { font: 400 10px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #86868b; }
+
+    .box-gen    { fill: #1c1c1e; stroke: #48484a; stroke-width: 1; rx: 12; }
+    .box-eval   { fill: #1c1c1e; stroke: #48484a; stroke-width: 1; }
+    .box-gate   { fill: #0A84FF; fill-opacity: 0.10; stroke: #0A84FF; stroke-width: 1.5; }
+    .box-commit { fill: #1c1c1e; stroke: #30D158; stroke-width: 1; }
+    .box-state  { fill: #0d0d0f; stroke: #2c2c2e; stroke-width: 1; }
+
+    .arrow-fwd  { stroke: #48484a;  stroke-width: 1.2; fill: none; }
+    .arrow-acc  { stroke: #30D158;  stroke-width: 1.5; fill: none; }
+    .arrow-rej  { stroke: #FF453A;  stroke-width: 1.5; fill: none; stroke-dasharray: 5 3; }
+
+    /* Traveling agent token through the loop */
+    .tok { fill: #0A84FF; }
+    @keyframes tok-loop {
+      0%,5%  { opacity:0; }
+      10%    { opacity:1; }
+      80%    { opacity:1; }
+      90%,100% { opacity:0; }
+    }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="760" height="420" rx="20" fill="#000000"/>
+
+  <!-- ─── Column layout ───────────────────────────────
+       Col A  GENERATOR  x=60  w=160
+       Col B  EVALUATOR  x=300 w=160
+       Col C  GATE       x=500 w=120
+       Col D  COMMIT     x=660 w=80 (overlaps right edge) — shift left
+       Vertical center: y=210
+  ─────────────────────────────────────────────────── -->
+
+  <!-- .harness/ state box (top-left, floated) -->
+  <rect x="36" y="28" width="148" height="52" rx="8" class="box-state"/>
+  <text class="lbl-state" x="110" y="51" text-anchor="middle">.harness/</text>
+  <text class="lbl-state" x="110" y="65" text-anchor="middle">feature-list.json · progress.md</text>
+
+  <!-- ── GENERATOR block ──────────────────────────── -->
+  <rect x="44" y="140" width="172" height="140" rx="12" class="box-gen"/>
+  <!-- Inner agent pills -->
+  <rect x="58"  y="158" width="144" height="30" rx="6" fill="#2c2c2e"/>
+  <text class="lbl-title" x="130" y="178" text-anchor="middle">Build agents</text>
+
+  <rect x="58"  y="196" width="144" height="30" rx="6" fill="#2c2c2e"/>
+  <text class="lbl-title" x="130" y="216" text-anchor="middle">Fix agents</text>
+
+  <rect x="58"  y="234" width="144" height="30" rx="6" fill="#2c2c2e"/>
+  <text class="lbl-title" x="130" y="254" text-anchor="middle">Docs agents</text>
+
+  <text class="lbl-sub" x="130" y="274" text-anchor="middle">file-disjoint ownership</text>
+
+  <!-- GENERATOR label -->
+  <text class="lbl-title" x="130" y="126" text-anchor="middle">GENERATORS</text>
+  <text class="lbl-sub"   x="130" y="140" text-anchor="middle">produce work</text>
+
+  <!-- ── EVALUATOR block ──────────────────────────── -->
+  <rect x="284" y="140" width="172" height="140" rx="12" class="box-eval"/>
+  <rect x="298" y="158" width="144" height="52" rx="6" fill="#2c2c2e"/>
+  <text class="lbl-title" x="370" y="181" text-anchor="middle">2+ independent</text>
+  <text class="lbl-title" x="370" y="197" text-anchor="middle">judge agents</text>
+
+  <rect x="298" y="220" width="144" height="24" rx="5" fill="#1c1c1e" stroke="#48484a" stroke-width="1"/>
+  <text class="lbl-sub"   x="370" y="236" text-anchor="middle">prompted to REFUTE</text>
+
+  <rect x="298" y="252" width="144" height="20" rx="5" fill="#1c1c1e" stroke="#48484a" stroke-width="1"/>
+  <text class="lbl-sub"   x="370" y="265" text-anchor="middle">majority rules</text>
+
+  <text class="lbl-title" x="370" y="126" text-anchor="middle">EVALUATORS</text>
+  <text class="lbl-sub"   x="370" y="140" text-anchor="middle">never grade own work</text>
+
+  <!-- ── GATE block ───────────────────────────────── -->
+  <!-- Diamond gate shape -->
+  <polygon points="534,148 580,210 534,272 488,210" class="box-gate"/>
+  <text class="lbl-gate"  x="534" y="205" text-anchor="middle">GATE</text>
+  <text class="lbl-sub"   x="534" y="220" text-anchor="middle">CI verbatim</text>
+
+  <!-- CI sub-labels -->
+  <text class="lbl-state" x="534" y="302" text-anchor="middle">full suite · no filtered subset</text>
+  <text class="lbl-state" x="534" y="316" text-anchor="middle">prove-tests-can-fail</text>
+
+  <!-- ── COMMIT block ─────────────────────────────── -->
+  <rect x="626" y="176" width="100" height="68" rx="10" class="box-commit"/>
+  <text class="lbl-title" x="676" y="207" text-anchor="middle" fill="#30D158">COMMIT</text>
+  <text class="lbl-sub"   x="676" y="222" text-anchor="middle">checkpoint</text>
+  <text class="lbl-sub"   x="676" y="237" text-anchor="middle">+ .harness/ log</text>
+
+  <!-- ── EDGES ─────────────────────────────────────── -->
+
+  <!-- Generator → Evaluator (forward) -->
+  <path class="arrow-fwd" d="M 216 210 L 280 210"/>
+  <polygon points="280,206 288,210 280,214" fill="#48484a"/>
+  <text class="lbl-edge" x="248" y="205" text-anchor="middle">work</text>
+
+  <!-- Evaluator → Gate (forward) -->
+  <path class="arrow-fwd" d="M 456 210 L 484 210"/>
+  <polygon points="484,206 492,210 484,214" fill="#48484a"/>
+  <text class="lbl-edge" x="470" y="205" text-anchor="middle">findings</text>
+
+  <!-- Gate → Commit (pass — green) -->
+  <path class="arrow-acc" d="M 580 210 L 622 210"/>
+  <polygon points="622,206 630,210 622,214" fill="#30D158"/>
+  <text class="lbl-edge" x="601" y="205" text-anchor="middle" fill="#30D158">pass</text>
+
+  <!-- Gate → Generator (fail — red dashed, arcs back under) -->
+  <path class="arrow-rej" d="M 534 272 Q 534 370 370 370 Q 200 370 130 370 L 130 284"/>
+  <polygon points="126,284 130,276 134,284" fill="#FF453A"/>
+  <text class="lbl-edge" x="370" y="388" text-anchor="middle" fill="#FF453A">fail → back to generators</text>
+
+  <!-- .harness/ ↔ Orchestrator vertical dotted lines -->
+  <line x1="110" y1="80"  x2="110" y2="136" stroke="#2c2c2e" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Commit → .harness/ update (arc back top) -->
+  <path stroke="#30D158" stroke-width="1" stroke-dasharray="4 3" fill="none" opacity="0.5"
+        d="M 676 176 Q 676 56 200 40 L 188 40"/>
+  <polygon points="188,36 180,40 188,44" fill="#30D158" opacity="0.5"/>
+  <text class="lbl-state" x="440" y="34" text-anchor="middle" fill="#30D158">updates .harness/progress.md</text>
+
+  <!-- ── TRAVELING TOKEN (forward path: gen→eval→gate) ── -->
+  <circle r="3" class="tok">
+    <animateMotion dur="7s" repeatCount="indefinite"
+      keyPoints="0;0;0.5;1;1"
+      keyTimes="0;0.08;0.50;0.72;1"
+      calcMode="spline"
+      keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+      path="M 216 210 L 284 210 L 456 210 L 490 210"/>
+    <animate attributeName="opacity" dur="7s" repeatCount="indefinite"
+      values="0;0;1;1;1;0;0"
+      keyTimes="0;0.06;0.14;0.50;0.68;0.76;1"/>
+  </circle>
+
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="phases-title phases-desc">
+  <title id="phases-title">gauntlet phase sequence A–F</title>
+  <desc id="phases-desc">
+    Six-phase sequence: A Recon+Baseline, B Audit Wave, C Fix Waves, D Build Wave,
+    E Docs Wave, F Final Signoff. The orchestrator loops between phases, gating at
+    each transition.
+  </desc>
+
+  <style>
+    /* Sanctioned exception: diagram labels use system-ui stack (no CoreText tool). */
+    .ph-letter { font: 700 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif; }
+    .ph-name   { font: 600 12px -apple-system, BlinkMacSystemFont, "SF Pro Text",    system-ui, sans-serif; fill: #f5f5f7; }
+    .ph-sub    { font: 400 10px -apple-system, BlinkMacSystemFont, "SF Pro Text",    system-ui, sans-serif; fill: #86868b; }
+    .ph-gate   { font: 400 10px ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; fill: #636366; }
+    .orch-lbl  { font: 400 11px -apple-system, BlinkMacSystemFont, "SF Pro Text",    system-ui, sans-serif; fill: #86868b; }
+
+    /* Phase node boxes */
+    .ph-box    { fill: #1c1c1e; stroke: #48484a; stroke-width: 1; }
+    .ph-box-f  { fill: #1c1c1e; stroke: #0A84FF; stroke-width: 1.5; } /* Final phase: accent border */
+
+    /* Gate diamonds between phases */
+    .gate-dia  { fill: none; stroke: #2c2c2e; stroke-width: 1; }
+
+    /* Orchestrator loop arc at top */
+    .orch-arc  { fill: none; stroke: #48484a; stroke-width: 1; stroke-dasharray: 5 4; }
+
+    /* Token traveling forward */
+    .tok       { fill: #0A84FF; }
+  </style>
+
+  <!-- Canvas -->
+  <rect width="760" height="340" rx="20" fill="#000000"/>
+
+  <!-- ── Title row ─────────────────────────────────── -->
+  <text class="orch-lbl" x="380" y="28" text-anchor="middle">
+    orchestrator stays in the loop between every phase
+  </text>
+
+  <!-- ── Orchestrator return arc (top, dashed) ─────── -->
+  <!-- Arc spans from F back to A across the top -->
+  <path class="orch-arc" d="M 698 90 Q 698 48 380 48 Q 62 48 62 90"/>
+  <polygon points="58,90 62,82 66,90" fill="#48484a"/>
+
+  <!-- ─────────────────────────────────────────────────
+       Phase nodes — 6 boxes in a row, y-center = 180
+       Box width=96, height=110, gap=8 between boxes
+       Total span: 6*96 + 5*8 = 576 + 40 = 616
+       Left margin: (760-616)/2 = 72
+       Centers: 72+48=120, 120+104=224, 224+104=328,
+                328+104=432, 432+104=536, 536+104=640
+  ───────────────────────────────────────────────────── -->
+
+  <!-- Phase A -->
+  <rect x="24" y="120" width="96" height="110" rx="10" class="ph-box"/>
+  <text class="ph-letter" x="72" y="152" text-anchor="middle" fill="#0A84FF">A</text>
+  <text class="ph-name"   x="72" y="170" text-anchor="middle">Recon +</text>
+  <text class="ph-name"   x="72" y="184" text-anchor="middle">Baseline</text>
+  <text class="ph-sub"    x="72" y="200" text-anchor="middle">scope · read docs</text>
+  <text class="ph-sub"    x="72" y="213" text-anchor="middle">full build+test</text>
+  <text class="ph-sub"    x="72" y="226" text-anchor="middle">write .harness/</text>
+
+  <!-- Gate A→B -->
+  <polygon points="128,180 140,165 152,180 140,195" class="gate-dia"/>
+  <text class="ph-gate" x="140" y="184" text-anchor="middle">↓</text>
+
+  <!-- Phase B -->
+  <rect x="156" y="120" width="96" height="110" rx="10" class="ph-box"/>
+  <text class="ph-letter" x="204" y="152" text-anchor="middle" fill="#BF5AF2">B</text>
+  <text class="ph-name"   x="204" y="170" text-anchor="middle">Audit</text>
+  <text class="ph-name"   x="204" y="184" text-anchor="middle">Wave</text>
+  <text class="ph-sub"    x="204" y="200" text-anchor="middle">5–7 parallel</text>
+  <text class="ph-sub"    x="204" y="213" text-anchor="middle">auditor agents</text>
+  <text class="ph-sub"    x="204" y="226" text-anchor="middle">adversarial verify</text>
+
+  <!-- Gate B→C -->
+  <polygon points="260,180 272,165 284,180 272,195" class="gate-dia"/>
+  <text class="ph-gate" x="272" y="184" text-anchor="middle">↓</text>
+
+  <!-- Phase C -->
+  <rect x="288" y="120" width="96" height="110" rx="10" class="ph-box"/>
+  <text class="ph-letter" x="336" y="152" text-anchor="middle" fill="#FF9F0A">C</text>
+  <text class="ph-name"   x="336" y="170" text-anchor="middle">Fix</text>
+  <text class="ph-name"   x="336" y="184" text-anchor="middle">Waves</text>
+  <text class="ph-sub"    x="336" y="200" text-anchor="middle">critical → high</text>
+  <text class="ph-sub"    x="336" y="213" text-anchor="middle">file-disjoint</text>
+  <text class="ph-sub"    x="336" y="226" text-anchor="middle">fixers + judges</text>
+
+  <!-- Gate C→D -->
+  <polygon points="392,180 404,165 416,180 404,195" class="gate-dia"/>
+  <text class="ph-gate" x="404" y="184" text-anchor="middle">↓</text>
+
+  <!-- Phase D -->
+  <rect x="420" y="120" width="96" height="110" rx="10" class="ph-box"/>
+  <text class="ph-letter" x="468" y="152" text-anchor="middle" fill="#30D158">D</text>
+  <text class="ph-name"   x="468" y="170" text-anchor="middle">Build</text>
+  <text class="ph-name"   x="468" y="184" text-anchor="middle">Wave</text>
+  <text class="ph-sub"    x="468" y="200" text-anchor="middle">roadmap features</text>
+  <text class="ph-sub"    x="468" y="213" text-anchor="middle">ADR discipline</text>
+  <text class="ph-sub"    x="468" y="226" text-anchor="middle">tests assert bounds</text>
+
+  <!-- Gate D→E -->
+  <polygon points="524,180 536,165 548,180 536,195" class="gate-dia"/>
+  <text class="ph-gate" x="536" y="184" text-anchor="middle">↓</text>
+
+  <!-- Phase E -->
+  <rect x="552" y="120" width="96" height="110" rx="10" class="ph-box"/>
+  <text class="ph-letter" x="600" y="152" text-anchor="middle" fill="#64D2FF">E</text>
+  <text class="ph-name"   x="600" y="170" text-anchor="middle">Docs</text>
+  <text class="ph-name"   x="600" y="184" text-anchor="middle">Wave</text>
+  <text class="ph-sub"    x="600" y="200" text-anchor="middle">writers + judges</text>
+  <text class="ph-sub"    x="600" y="213" text-anchor="middle">accuracy + polish</text>
+  <text class="ph-sub"    x="600" y="226" text-anchor="middle">dual-lens review</text>
+
+  <!-- Gate E→F -->
+  <polygon points="656,180 668,165 680,180 668,195" class="gate-dia"/>
+  <text class="ph-gate" x="668" y="184" text-anchor="middle">↓</text>
+
+  <!-- Phase F -->
+  <rect x="684" y="120" width="72" height="110" rx="10" class="ph-box-f"/>
+  <text class="ph-letter" x="720" y="152" text-anchor="middle" fill="#0A84FF">F</text>
+  <text class="ph-name"   x="720" y="170" text-anchor="middle">Final</text>
+  <text class="ph-name"   x="720" y="184" text-anchor="middle">Loop</text>
+  <text class="ph-sub"    x="720" y="200" text-anchor="middle">full suite</text>
+  <text class="ph-sub"    x="720" y="213" text-anchor="middle">signoff panel</text>
+  <text class="ph-sub"    x="720" y="226" text-anchor="middle">zero blockers</text>
+
+  <!-- ── Signoff panel legend ───────────────────────── -->
+  <rect x="24" y="248" width="712" height="60" rx="8" fill="#0d0d0f" stroke="#2c2c2e" stroke-width="1"/>
+  <text class="ph-name" x="380" y="268" text-anchor="middle">Final Signoff Panel — three read-only lenses, each empowered to block</text>
+  <text class="ph-sub"  x="170" y="290" text-anchor="middle">MAINTAINER</text>
+  <text class="ph-sub"  x="170" y="302" text-anchor="middle" fill="#636366">coherence · doc↔code truth · test discipline</text>
+  <text class="ph-sub"  x="380" y="290" text-anchor="middle">ADOPTER</text>
+  <text class="ph-sub"  x="380" y="302" text-anchor="middle" fill="#636366">README journey · load-bearing claims</text>
+  <text class="ph-sub"  x="590" y="290" text-anchor="middle">RELEASER</text>
+  <text class="ph-sub"  x="590" y="302" text-anchor="middle" fill="#636366">CHANGELOG · CI workflows · version story</text>
+
+  <!-- Vertical dividers inside signoff box -->
+  <line x1="280" y1="256" x2="280" y2="300" stroke="#2c2c2e" stroke-width="1"/>
+  <line x1="480" y1="256" x2="480" y2="300" stroke="#2c2c2e" stroke-width="1"/>
+
+  <!-- ── Traveling token across phases ─────────────── -->
+  <circle r="3" class="tok">
+    <animateMotion dur="9s" repeatCount="indefinite"
+      keyPoints="0;0;0.18;0.36;0.55;0.73;0.91;1;1"
+      keyTimes="0;0.05;0.20;0.38;0.55;0.68;0.82;0.92;1"
+      calcMode="spline"
+      keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1"
+      path="M 24 175 L 120 175 L 156 175 L 252 175 L 288 175 L 384 175 L 420 175 L 516 175 L 552 175 L 648 175 L 684 175 L 756 175"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite"
+      values="0;0;1;1;1;1;1;1;0;0"
+      keyTimes="0;0.04;0.12;0.38;0.55;0.72;0.88;0.93;0.97;1"/>
+  </circle>
+
+</svg>

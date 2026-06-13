@@ -1,0 +1,3 @@
+.harness/
+.DS_Store
+*.log
