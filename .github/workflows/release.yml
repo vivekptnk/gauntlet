@@ -30,7 +30,7 @@ jobs:
           # Pull the body of the matching '## [VERSION]' section, up to the next
           # '## [' heading. Skips the heading line itself.
           awk -v ver="$VERSION" '
-            $0 ~ ("^## \\[" ver "\\]") { flag=1; next }
+            index($0, "## [" ver "]") == 1 { flag=1; next }
             flag && /^## \[/ { flag=0 }
             flag { print }
           ' CHANGELOG.md > release-notes.md

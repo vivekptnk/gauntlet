@@ -85,6 +85,20 @@ else
   printf '[gauntlet] Installed from remote -> %s/SKILL.md\n' "$DEST_DIR"
 fi
 
+# ---------------------------------------------------------------------------
+# Verify the skill is in place and discoverable by Claude Code
+# ---------------------------------------------------------------------------
+INSTALLED_SKILL="${DEST_DIR}/SKILL.md"
+if [ ! -s "$INSTALLED_SKILL" ]; then
+  printf '[gauntlet] ERROR: %s is missing or empty after install.\n' "$INSTALLED_SKILL" >&2
+  exit 1
+fi
+if ! grep -q '^name:' "$INSTALLED_SKILL" || ! grep -q '^description:' "$INSTALLED_SKILL"; then
+  printf '[gauntlet] ERROR: %s lacks the name:/description: frontmatter Claude Code needs to load it.\n' "$INSTALLED_SKILL" >&2
+  exit 1
+fi
+printf '[gauntlet] Verified: SKILL.md is present with name/description frontmatter.\n'
+
 printf '\n'
 printf '  Done! Now run /gauntlet in Claude Code to start the harness.\n'
 printf '  Skill location: %s/SKILL.md\n' "$DEST_DIR"
