@@ -40,7 +40,7 @@ Five to seven parallel auditor agents fan out across distinct dimensions
 - Portfolio presentation
 
 Each finding at medium severity or above goes through two independent skeptical
-verifiers prompted to **refute** it. Only confirmed findings enter the backlog.
+verifiers prompted to **refute** it; a 1-1 split escalates to a third. Only confirmed findings enter the backlog.
 The orchestrator saves a prioritized confirmed backlog to `.harness/`.
 
 ### Phase C - Fix Waves

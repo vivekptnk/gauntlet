@@ -128,7 +128,7 @@
   <rect x="24" y="248" width="712" height="60" rx="8" fill="#0d0d0f" stroke="#2c2c2e" stroke-width="1"/>
   <text class="ph-name" x="380" y="268" text-anchor="middle">Final Signoff Panel - three read-only lenses, each empowered to block</text>
   <text class="ph-sub"  x="170" y="290" text-anchor="middle">MAINTAINER</text>
-  <text class="ph-sub"  x="170" y="302" text-anchor="middle" fill="#636366">coherence · doc↔code truth · test discipline</text>
+  <text class="ph-sub"  x="170" y="302" text-anchor="middle" fill="#636366">coherence · doc consistency · test discipline</text>
   <text class="ph-sub"  x="380" y="290" text-anchor="middle">ADOPTER</text>
   <text class="ph-sub"  x="380" y="302" text-anchor="middle" fill="#636366">README journey · load-bearing claims</text>
   <text class="ph-sub"  x="590" y="290" text-anchor="middle">RELEASER</text>

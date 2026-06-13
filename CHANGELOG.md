@@ -12,6 +12,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - **Release workflow** (`.github/workflows/release.yml`). Pushing a `v*` tag extracts that version's `CHANGELOG.md` section and publishes a GitHub Release (built-in `gh` CLI, no third-party actions).
 
+### Changed
+
+- Tightened the twelve rules from a self-audit: Rule 3 now specifies 2 skeptics for medium+ findings with a 3rd on a split (low-severity nits logged without a panel); Rule 4 gates from a clean checkout and defines a fallback gate when a repo has no CI; Rule 11 MAINTAINER lens checks doc-to-doc consistency; Rule 12 bounds the loop with an escalate-or-defer path. `BOOTSTRAP-PROMPT.md` is named the canonical rule source.
+- `install.sh` now verifies the installed `SKILL.md` exists with `name:`/`description:` frontmatter.
+- CI: renamed the markdown job to "Markdown files present" (it checks presence, not links); a missing required file now fails the build; `release.yml` extracts CHANGELOG sections with a literal match.
+
+### Fixed
+
+- Documentation accuracy across README, CHANGELOG, CASE-STUDY, EXAMPLE, PHILOSOPHY, CONTRIBUTING: Roadmap install-script status, hero logo alt-text, bootstrap placeholder reference, consistent and unambiguous numerical-parity phrasing, accurate CI description, reconciled "Extending" guidance, complete repo inventory, and the phases diagram label.
+
 ---
 
 ## [0.1.0] - 2026-06-13
