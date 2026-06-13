@@ -1,0 +1,54 @@
+name: Release
+
+# Cut a release by pushing a version tag:
+#   git tag v0.2.0 && git push origin v0.2.0
+# This extracts the matching section from CHANGELOG.md and publishes a GitHub
+# Release with those notes. No third-party actions; uses the built-in gh CLI.
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          echo "Extracting notes for version ${VERSION} (tag ${TAG})"
+
+          # Pull the body of the matching '## [VERSION]' section, up to the next
+          # '## [' heading. Skips the heading line itself.
+          awk -v ver="$VERSION" '
+            $0 ~ ("^## \\[" ver "\\]") { flag=1; next }
+            flag && /^## \[/ { flag=0 }
+            flag { print }
+          ' CHANGELOG.md > release-notes.md
+
+          if [ ! -s release-notes.md ]; then
+            echo "No CHANGELOG section found for ${VERSION}; using a default note." >&2
+            printf 'Release %s.\n' "$TAG" > release-notes.md
+          fi
+
+          echo "----- release notes -----"
+          cat release-notes.md
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "$TAG" \
+            --notes-file release-notes.md
