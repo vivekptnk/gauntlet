@@ -105,7 +105,7 @@ Full suite at every major<br/>checkpoint, no exceptions.
 curl -fsSL https://raw.githubusercontent.com/vivekptnk/gauntlet/main/install.sh | bash
 ```
 
-The installer copies the skill to `~/.claude/skills/gauntlet/` and verifies Claude Code can find it.
+The installer copies the skill bundle to `~/.claude/skills/gauntlet/` and verifies Claude Code can find it.
 
 ### Codex one-liner
 
@@ -113,7 +113,7 @@ The installer copies the skill to `~/.claude/skills/gauntlet/` and verifies Clau
 curl -fsSL https://raw.githubusercontent.com/vivekptnk/gauntlet/main/install.sh | bash -s -- --codex
 ```
 
-The Codex installer target copies the same skill to `${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/` and verifies the frontmatter Codex uses to discover skills.
+The Codex installer target copies the same skill bundle to `${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/` and verifies the frontmatter Codex uses to discover skills.
 
 ### Git clone + install
 
@@ -128,10 +128,10 @@ cd gauntlet
 
 ```bash
 mkdir -p ~/.claude/skills/gauntlet
-cp skills/gauntlet/SKILL.md ~/.claude/skills/gauntlet/
+cp -R skills/gauntlet/. ~/.claude/skills/gauntlet/
 
 mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/gauntlet"
-cp skills/gauntlet/SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/"
+cp -R skills/gauntlet/. "${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/"
 ```
 
 ### Zero-install: Bootstrap prompt
@@ -162,6 +162,26 @@ Use gauntlet to ship the auth module, harden the CI, and polish the README to po
 
 The orchestrator reads your repo, writes `.harness/`, and proceeds through all six phases without asking permission between them.
 
+For a non-mutating plan:
+
+```
+/gauntlet --dry-run ship the auth module
+```
+
+Or in Codex:
+
+```
+Use gauntlet --dry-run to plan the auth-module hardening pass
+```
+
+Dry run inspects the repo and returns the Phase A-F plan without editing files, creating `.harness/`, running gates, or committing.
+
+To summarize an existing run:
+
+```
+Use gauntlet to show the harness status dashboard
+```
+
 ---
 
 ## How It Works
@@ -184,6 +204,12 @@ The orchestrator reads your repo, writes `.harness/`, and proceeds through all s
 ### The gated loop
 
 Each phase ends with a gate. The gate is the CI invocation, run verbatim from a clean checkout - never a filtered subset of tests, never just the new test classes. The orchestrator logs every iteration to `progress.md` (append-only) and does not move to the next phase until the gate is clean. The final signoff panel adds a human-quality check: three read-only reviewers, each with veto power, before declaring done.
+
+### Bundled roadmap features
+
+- **Stack-specific auditor profiles**: Python, Swift, TypeScript, and Rust profiles ship in the skill bundle and are loaded only when Phase A detects the matching stack.
+- **Dry-run mode**: `--dry-run` or "plan only" produces the phase plan without mutating the repo.
+- **Harness state viewer**: `scripts/harness_state_view.py` renders `.harness/feature-list.json`, `progress.md`, and `audit-backlog.md` as a compact Markdown or JSON dashboard.
 
 ---
 
@@ -229,9 +255,9 @@ gauntlet is an independent open-source methodology. It is not affiliated with or
 | Bootstrap prompt (zero-install path) | Shipped |
 | Claude Code install target | Shipped |
 | Codex install target | Shipped |
-| Stack-specific auditor profiles (Python, Swift, TypeScript, Rust) | Planned |
-| `--dry-run` mode: produce the phase plan without executing | Considering |
-| Harness state viewer (render `.harness/` as a status dashboard) | Considering |
+| Stack-specific auditor profiles (Python, Swift, TypeScript, Rust) | Shipped |
+| `--dry-run` mode: produce the phase plan without executing | Shipped |
+| Harness state viewer (render `.harness/` as a status dashboard) | Shipped |
 
 ---
 

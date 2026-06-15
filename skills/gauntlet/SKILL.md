@@ -1,6 +1,6 @@
 ---
 name: gauntlet
-description: Boot a multi-agent generator-evaluator harness that audits, fixes, builds, and polishes the current repo in gated loops until evaluator panels judge it production grade. Use when the user says /gauntlet, asks Codex to use gauntlet, or asks to "audit and fix the whole project", "run the gauntlet", or "run the harness". Optional args or request text become project-specific mission goals.
+description: Boot a multi-agent generator-evaluator harness that audits, fixes, builds, and polishes the current repo in gated loops until evaluator panels judge it production grade. Use when the user says /gauntlet, asks Codex to use gauntlet, asks for a gauntlet dry run or harness status dashboard, or asks to "audit and fix the whole project", "run the gauntlet", or "run the harness". Optional args or request text become project-specific mission goals.
 ---
 
 # gauntlet - Multi-Agent Production Harness
@@ -23,6 +23,21 @@ Workflow/Agent in Claude Code, or available multi-agent/subagent tools in Codex.
 subagent tool is available, run clearly separated direct passes and preserve generator/evaluator
 separation with fresh prompts, explicit REFUTE instructions, and independent notes. Proceed
 phase by phase without asking permission; log, gate, continue.
+
+## Modes and bundled resources
+
+- **Dry run / plan only.** If the user asks for `--dry-run`, "dry run", or "plan only", do not
+  edit files, create `.harness/`, run gates, or commit. Inspect the repo enough to produce the
+  Phase A-F plan: detected stack(s), canonical gate command, relevant auditor profiles, audit
+  dimensions, proposed file-ownership clusters, expected artifacts, risks, and open questions.
+  Stop after presenting the plan.
+- **Stack-specific profiles.** During Phase A, detect stacks and read only the matching profile
+  files from `references/`: `python.md`, `swift.md`, `typescript.md`, and/or `rust.md`. Use them
+  to tailor Phase B auditor prompts. Universal rules in this file remain higher priority.
+- **Harness state viewer.** When the user asks for harness status, or before a long handoff,
+  render `.harness/` with `python3 scripts/harness_state_view.py <repo-root>` from this skill
+  directory. If the script is unavailable, manually summarize `feature-list.json`, `progress.md`,
+  and `audit-backlog.md` with the same fields.
 
 ## Non-negotiable rules
 
@@ -74,7 +89,8 @@ the skill portable.
 
 ## Phase sequence (one workflow per phase; orchestrator stays in the loop between phases)
 
-- **A. Recon + baseline** → scope repo, read roadmap/docs/CI (define a canonical gate command if no CI exists), full baseline, write `.harness/`.
+- **A. Recon + baseline** → scope repo, read roadmap/docs/CI, load matching stack profiles
+  (define a canonical gate command if no CI exists), full baseline, write `.harness/`.
 - **B. Audit wave** → 5-7 parallel auditors (algorithmic correctness, concurrency/safety,
   API+doc accuracy, test quality, CI/tooling, portfolio presentation; adapt dimensions to the
   stack) → adversarial verification → prioritized confirmed backlog in `.harness/`.

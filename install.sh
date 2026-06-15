@@ -14,10 +14,10 @@ set -euo pipefail
 # ---------------------------------------------------------------------------
 # Configuration
 # ---------------------------------------------------------------------------
-REPO="vivekptnk/gauntlet"
-BRANCH="main"
-SKILL_FILE="skills/gauntlet/SKILL.md"
-REMOTE_BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
+REPO="${GAUNTLET_REPO:-vivekptnk/gauntlet}"
+BRANCH="${GAUNTLET_BRANCH:-main}"
+SKILL_DIR="${GAUNTLET_SKILL_DIR:-skills/gauntlet}"
+ARCHIVE_URL="${GAUNTLET_ARCHIVE_URL:-https://github.com/${REPO}/archive/refs/heads/${BRANCH}.tar.gz}"
 
 # ---------------------------------------------------------------------------
 # Parse flags
@@ -86,53 +86,86 @@ fi
 # Detect local vs remote install
 # ---------------------------------------------------------------------------
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-LOCAL_SKILL="${SCRIPT_DIR}/${SKILL_FILE}"
+LOCAL_SKILL_DIR="${SCRIPT_DIR}/${SKILL_DIR}"
 
-if [ -f "$LOCAL_SKILL" ]; then
+if [ -f "${LOCAL_SKILL_DIR}/SKILL.md" ]; then
   INSTALL_MODE="local"
 else
   INSTALL_MODE="remote"
 fi
 
 # ---------------------------------------------------------------------------
-# Create destination
+# Create staging directory
 # ---------------------------------------------------------------------------
-mkdir -p "$DEST_DIR"
+TMP_DIR=""
+STAGE_DIR="$(mktemp -d)"
+cleanup() {
+  if [ -n "$TMP_DIR" ] && [ -d "$TMP_DIR" ]; then
+    rm -rf "$TMP_DIR"
+  fi
+  if [ -n "$STAGE_DIR" ] && [ -d "$STAGE_DIR" ]; then
+    rm -rf "$STAGE_DIR"
+  fi
+}
+trap cleanup EXIT
 
 # ---------------------------------------------------------------------------
 # Install
 # ---------------------------------------------------------------------------
 if [ "$INSTALL_MODE" = "local" ]; then
-  cp "$LOCAL_SKILL" "${DEST_DIR}/SKILL.md"
-  printf '[gauntlet] Installed from local clone -> %s/SKILL.md\n' "$DEST_DIR"
+  cp -R "${LOCAL_SKILL_DIR}/." "$STAGE_DIR/"
+  INSTALL_SOURCE="local clone"
 else
-  REMOTE_URL="${REMOTE_BASE}/${SKILL_FILE}"
-  printf '[gauntlet] Fetching skill from %s\n' "$REMOTE_URL"
+  TMP_DIR="$(mktemp -d)"
+  ARCHIVE_PATH="${TMP_DIR}/gauntlet.tar.gz"
+  ARCHIVE_ROOT="${REPO#*/}-${BRANCH}"
+  REMOTE_SKILL_DIR="${TMP_DIR}/${ARCHIVE_ROOT}/${SKILL_DIR}"
+
+  printf '[gauntlet] Fetching skill bundle from %s\n' "$ARCHIVE_URL"
 
   if command -v curl >/dev/null 2>&1; then
-    curl -fsSL "$REMOTE_URL" -o "${DEST_DIR}/SKILL.md"
+    curl -fsSL "$ARCHIVE_URL" -o "$ARCHIVE_PATH"
   elif command -v wget >/dev/null 2>&1; then
-    wget -qO "${DEST_DIR}/SKILL.md" "$REMOTE_URL"
+    wget -qO "$ARCHIVE_PATH" "$ARCHIVE_URL"
   else
     printf 'Error: neither curl nor wget found. Install one and retry.\n' >&2
     exit 1
   fi
 
-  printf '[gauntlet] Installed from remote -> %s/SKILL.md\n' "$DEST_DIR"
+  if ! command -v tar >/dev/null 2>&1; then
+    printf 'Error: tar not found. Install tar and retry.\n' >&2
+    exit 1
+  fi
+
+  tar -xzf "$ARCHIVE_PATH" -C "$TMP_DIR"
+  if [ ! -d "$REMOTE_SKILL_DIR" ]; then
+    printf 'Error: expected skill directory not found in archive: %s\n' "$SKILL_DIR" >&2
+    exit 1
+  fi
+
+  cp -R "${REMOTE_SKILL_DIR}/." "$STAGE_DIR/"
+  INSTALL_SOURCE="remote"
 fi
 
 # ---------------------------------------------------------------------------
 # Verify the skill is in place and discoverable by the host skill loader
 # ---------------------------------------------------------------------------
-INSTALLED_SKILL="${DEST_DIR}/SKILL.md"
-if [ ! -s "$INSTALLED_SKILL" ]; then
-  printf '[gauntlet] ERROR: %s is missing or empty after install.\n' "$INSTALLED_SKILL" >&2
+STAGED_SKILL="${STAGE_DIR}/SKILL.md"
+if [ ! -s "$STAGED_SKILL" ]; then
+  printf '[gauntlet] ERROR: %s is missing or empty after install.\n' "$STAGED_SKILL" >&2
   exit 1
 fi
-if ! grep -q '^name:' "$INSTALLED_SKILL" || ! grep -q '^description:' "$INSTALLED_SKILL"; then
-  printf '[gauntlet] ERROR: %s lacks the name:/description: frontmatter skill loaders need.\n' "$INSTALLED_SKILL" >&2
+if ! grep -q '^name:' "$STAGED_SKILL" || ! grep -q '^description:' "$STAGED_SKILL"; then
+  printf '[gauntlet] ERROR: %s lacks the name:/description: frontmatter skill loaders need.\n' "$STAGED_SKILL" >&2
   exit 1
 fi
+
+mkdir -p "$(dirname "$DEST_DIR")"
+rm -rf "$DEST_DIR"
+mv "$STAGE_DIR" "$DEST_DIR"
+STAGE_DIR=""
+
+printf '[gauntlet] Installed from %s -> %s\n' "$INSTALL_SOURCE" "$DEST_DIR"
 printf '[gauntlet] Verified: SKILL.md is present with name/description frontmatter.\n'
 
 printf '\n'

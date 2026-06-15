@@ -9,6 +9,8 @@ gauntlet is a methodology first and a skill second. Contributions should make th
 ## What this repo is
 
 - `skills/gauntlet/SKILL.md` - the Claude Code and Codex skill that activates the harness
+- `skills/gauntlet/references/` - stack-specific auditor profiles loaded on demand
+- `skills/gauntlet/scripts/` - deterministic helper scripts bundled with the skill
 - `BOOTSTRAP-PROMPT.md` - the zero-install paste-and-go prompt
 - `install.sh` / `uninstall.sh` / `Makefile` - one-line install, uninstall, Codex targets, and `make lint`
 - `examples/` - a worked walkthrough of a `/gauntlet` run
@@ -25,7 +27,7 @@ git clone https://github.com/vivekptnk/gauntlet.git
 cd gauntlet
 ```
 
-There is no build step. The skill is a Markdown file. Test it by installing and running `/gauntlet` in a Claude Code session, or by installing with `./install.sh --codex` and asking Codex to use gauntlet against a real repo.
+There is no build step. Test Markdown-only changes by installing and running `/gauntlet` in a Claude Code session, or by installing with `./install.sh --codex` and asking Codex to use gauntlet against a real repo. Test bundled scripts directly before committing them.
 
 ---
 
@@ -41,7 +43,7 @@ Open an issue first. Describe the failure mode you're addressing (or challenging
 
 ### Stack-specific auditor profiles
 
-The harness is stack-agnostic by design. Stack-specific knowledge (what to look for in a Python ML project, a Swift library, a TypeScript service) belongs in optional auditor profile files, not in the core rules. Contributions welcome - document what domain-specific checks the auditors should run for your stack.
+The harness is stack-agnostic by design. Stack-specific knowledge (what to look for in a Python ML project, a Swift library, a TypeScript service) belongs in optional auditor profile files under `skills/gauntlet/references/`, not in the core rules. Contributions welcome - document what domain-specific checks the auditors should run for your stack, and keep each profile concise enough to load only when Phase A detects that stack.
 
 ### Case studies
 

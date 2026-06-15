@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **Stack-specific auditor profiles** for Python, Swift, TypeScript, and Rust under `skills/gauntlet/references/`.
+- **Dry-run mode**. Requests with `--dry-run`, "dry run", or "plan only" now produce the Phase A-F plan without editing files, creating `.harness/`, running gates, or committing.
+- **Harness state viewer** (`skills/gauntlet/scripts/harness_state_view.py`) renders `.harness/` state as Markdown or JSON.
+
+### Changed
+
+- `install.sh` now installs the full skill bundle, including references and scripts, for both local clone installs and remote one-liners.
+
 ---
 
 ## [0.2.0] - 2026-06-15

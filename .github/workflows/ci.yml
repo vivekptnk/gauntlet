@@ -24,20 +24,40 @@ jobs:
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
 
+          assert_bundle() {
+            root="$1"
+            test -s "$root/SKILL.md"
+            test -s "$root/references/python.md"
+            test -s "$root/references/swift.md"
+            test -s "$root/references/typescript.md"
+            test -s "$root/references/rust.md"
+            test -x "$root/scripts/harness_state_view.py"
+          }
+
           HOME="$tmp/home" ./install.sh --claude
-          test -s "$tmp/home/.claude/skills/gauntlet/SKILL.md"
+          assert_bundle "$tmp/home/.claude/skills/gauntlet"
           HOME="$tmp/home" ./uninstall.sh --claude
           test ! -d "$tmp/home/.claude/skills/gauntlet"
 
           HOME="$tmp/home" ./install.sh --codex
-          test -s "$tmp/home/.codex/skills/gauntlet/SKILL.md"
+          assert_bundle "$tmp/home/.codex/skills/gauntlet"
           HOME="$tmp/home" ./uninstall.sh --codex
           test ! -d "$tmp/home/.codex/skills/gauntlet"
 
           CODEX_HOME="$tmp/custom-codex" HOME="$tmp/home" ./install.sh --codex
-          test -s "$tmp/custom-codex/skills/gauntlet/SKILL.md"
+          assert_bundle "$tmp/custom-codex/skills/gauntlet"
           CODEX_HOME="$tmp/custom-codex" HOME="$tmp/home" ./uninstall.sh --codex
           test ! -d "$tmp/custom-codex/skills/gauntlet"
+
+          mkdir -p "$tmp/archive-root/gauntlet-main"
+          cp -R skills "$tmp/archive-root/gauntlet-main/"
+          tar -czf "$tmp/gauntlet.tar.gz" -C "$tmp/archive-root" gauntlet-main
+          cp install.sh "$tmp/remote-install.sh"
+          (
+            cd "$tmp"
+            GAUNTLET_ARCHIVE_URL="file://$tmp/gauntlet.tar.gz" HOME="$tmp/remote-home" bash ./remote-install.sh --codex
+          )
+          assert_bundle "$tmp/remote-home/.codex/skills/gauntlet"
 
   validate-skill:
     name: Validate skill frontmatter
@@ -60,6 +80,49 @@ jobs:
           fi
 
           echo "Frontmatter OK: name and description both present."
+
+      - name: Check bundled resources
+        run: |
+          for f in \
+            skills/gauntlet/references/python.md \
+            skills/gauntlet/references/swift.md \
+            skills/gauntlet/references/typescript.md \
+            skills/gauntlet/references/rust.md \
+            skills/gauntlet/scripts/harness_state_view.py; do
+            if [ ! -s "$f" ]; then
+              echo "ERROR: required bundled resource $f missing or empty" >&2
+              exit 1
+            fi
+          done
+
+          test -x skills/gauntlet/scripts/harness_state_view.py
+          python3 -m py_compile skills/gauntlet/scripts/harness_state_view.py
+
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          mkdir -p "$tmp/.harness"
+          cat > "$tmp/.harness/feature-list.json" <<'JSON'
+          {
+            "project": "smoke",
+            "mission": "viewer smoke test",
+            "features": [
+              {
+                "id": "F1",
+                "goal": "prove dashboard renders",
+                "status": "done",
+                "verification_contract": "dashboard contains feature status"
+              }
+            ]
+          }
+          JSON
+          printf '# progress\n\n## smoke entry\n' > "$tmp/.harness/progress.md"
+          printf '# backlog\n\n- **B1 [high] Example.** test\n' > "$tmp/.harness/audit-backlog.md"
+
+          python3 skills/gauntlet/scripts/harness_state_view.py "$tmp" > "$tmp/dashboard.md"
+          grep -q 'gauntlet harness dashboard' "$tmp/dashboard.md"
+          grep -q 'prove dashboard renders' "$tmp/dashboard.md"
+          python3 skills/gauntlet/scripts/harness_state_view.py "$tmp" --json > "$tmp/dashboard.json"
+          grep -q '"project": "smoke"' "$tmp/dashboard.json"
 
   lint-markdown:
     name: Markdown files present

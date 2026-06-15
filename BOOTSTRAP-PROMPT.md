@@ -26,6 +26,11 @@ as aggressively as useful. If no subagent tool is available, run clearly separat
 passes and preserve generator/evaluator separation with fresh prompts, explicit REFUTE
 instructions, and independent notes.
 
+If the user asks for `--dry-run`, "dry run", or "plan only", do not edit files, create
+`.harness/`, run gates, or commit. Inspect the repo enough to produce the Phase A-F plan:
+detected stack(s), canonical gate command, audit dimensions, proposed file-ownership clusters,
+expected artifacts, risks, and open questions. Stop after presenting the plan.
+
 ## Non-negotiable harness rules
 
 1. HARNESS STATE FIRST. Create a git-excluded `.harness/` directory (add to `.git/info/exclude`

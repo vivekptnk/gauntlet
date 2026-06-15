@@ -22,6 +22,15 @@ Use gauntlet to make the README slick and fix any failing tests
 
 Codex uses the triggering request text as the extra mission goals.
 
+For a plan without mutations:
+
+```
+/gauntlet --dry-run make the README slick and fix any failing tests
+```
+
+Dry run returns the phase plan and stops before creating `.harness/`, running gates, editing
+files, or committing.
+
 ---
 
 ## What happens, phase by phase
@@ -34,6 +43,9 @@ full test suite and records the exact pass/fail count and state - before
 touching anything. This baseline is the reference point for every gate that
 follows. It also creates `.harness/feature-list.json` (every goal, each with a
 `verification_contract`) and `.harness/progress.md` (append-only log).
+
+If the repo is Python, Swift, TypeScript, or Rust, the orchestrator loads the
+matching bundled auditor profile before Phase B.
 
 ### Phase B - Audit Wave
 
@@ -134,6 +146,14 @@ port and the PyTorch reference was verified to approximately 1e-6 end-to-end
 
 The methodology has also been used on [ProximaKit](https://github.com/vivekptnk/ProximaKit),
 a pure-Swift vector search library for Apple platforms.
+
+---
+
+## Harness status dashboard
+
+During or after a run, ask for harness status. The bundled viewer renders
+`.harness/feature-list.json`, `.harness/progress.md`, and `.harness/audit-backlog.md`
+as a compact dashboard so a handoff starts from disk state instead of memory.
 
 ---
 
