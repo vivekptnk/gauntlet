@@ -8,9 +8,9 @@ gauntlet is a methodology first and a skill second. Contributions should make th
 
 ## What this repo is
 
-- `skills/gauntlet/SKILL.md` - the Claude Code skill that activates the harness
+- `skills/gauntlet/SKILL.md` - the Claude Code and Codex skill that activates the harness
 - `BOOTSTRAP-PROMPT.md` - the zero-install paste-and-go prompt
-- `install.sh` / `uninstall.sh` / `Makefile` - one-line install, uninstall, and `make lint`
+- `install.sh` / `uninstall.sh` / `Makefile` - one-line install, uninstall, Codex targets, and `make lint`
 - `examples/` - a worked walkthrough of a `/gauntlet` run
 - `docs/` - the philosophy, case studies, and design rationale
 - `.github/workflows/` - CI (shellcheck + skill/markdown checks) and the tag-triggered release
@@ -25,7 +25,7 @@ git clone https://github.com/vivekptnk/gauntlet.git
 cd gauntlet
 ```
 
-There is no build step. The skill is a Markdown file. Test it by installing and running `/gauntlet` in a Claude Code session against a real repo.
+There is no build step. The skill is a Markdown file. Test it by installing and running `/gauntlet` in a Claude Code session, or by installing with `./install.sh --codex` and asking Codex to use gauntlet against a real repo.
 
 ---
 

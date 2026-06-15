@@ -1,6 +1,6 @@
 # gauntlet - Worked Example
 
-A concrete walkthrough of invoking `/gauntlet` on a real project and what the
+A concrete walkthrough of invoking gauntlet on a real project and what the
 harness does at each phase.
 
 ---
@@ -13,6 +13,14 @@ harness does at each phase.
 
 The phrase after `/gauntlet` becomes the `$ARGUMENTS` - extra mission goals
 layered on top of the default audit-fix-build-polish loop.
+
+In Codex, ask for the skill by name instead:
+
+```
+Use gauntlet to make the README slick and fix any failing tests
+```
+
+Codex uses the triggering request text as the extra mission goals.
 
 ---
 

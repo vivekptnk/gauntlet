@@ -2,11 +2,12 @@
   <img src="docs/assets/logo.svg" alt="gauntlet - the wordmark beside three chevron gates a token passes through, the rightmost gate live in blue" width="820" />
 </p>
 <p align="center">
-  A multi-agent generator-evaluator harness for Claude Code - it audits, fixes, builds, and hardens a repo in gated loops until adversarial judges sign off.
+  A multi-agent generator-evaluator harness for Claude Code and Codex - it audits, fixes, builds, and hardens a repo in gated loops until adversarial judges sign off.
 </p>
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License MIT" /></a>
   <img src="https://img.shields.io/badge/Claude_Code-skill-8B5CF6?logo=anthropic&logoColor=white" alt="Claude Code skill" />
+  <img src="https://img.shields.io/badge/Codex-skill-0A84FF" alt="Codex skill" />
   <a href="https://github.com/vivekptnk/gauntlet/actions/workflows/ci.yml"><img src="https://github.com/vivekptnk/gauntlet/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/type-methodology-0A84FF" alt="methodology" />
 </p>
@@ -98,7 +99,7 @@ Full suite at every major<br/>checkpoint, no exceptions.
 
 ## Installation
 
-### One-liner (recommended)
+### Claude Code one-liner (default)
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/vivekptnk/gauntlet/main/install.sh | bash
@@ -106,12 +107,21 @@ curl -fsSL https://raw.githubusercontent.com/vivekptnk/gauntlet/main/install.sh 
 
 The installer copies the skill to `~/.claude/skills/gauntlet/` and verifies Claude Code can find it.
 
+### Codex one-liner
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/vivekptnk/gauntlet/main/install.sh | bash -s -- --codex
+```
+
+The Codex installer target copies the same skill to `${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/` and verifies the frontmatter Codex uses to discover skills.
+
 ### Git clone + install
 
 ```bash
 git clone https://github.com/vivekptnk/gauntlet.git
 cd gauntlet
-./install.sh
+./install.sh          # Claude Code
+./install.sh --codex  # Codex
 ```
 
 ### Manual copy
@@ -119,11 +129,14 @@ cd gauntlet
 ```bash
 mkdir -p ~/.claude/skills/gauntlet
 cp skills/gauntlet/SKILL.md ~/.claude/skills/gauntlet/
+
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills/gauntlet"
+cp skills/gauntlet/SKILL.md "${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/"
 ```
 
 ### Zero-install: Bootstrap prompt
 
-No Claude Code skill infrastructure needed. Open `BOOTSTRAP-PROMPT.md`, fill the `<ADD PROJECT GOALS ...>` slot, and paste the whole thing into a fresh Claude Code session in your target repo. The orchestrator self-organizes from there.
+No skill infrastructure needed. Open `BOOTSTRAP-PROMPT.md`, fill the `<ADD PROJECT GOALS ...>` slot, and paste the whole thing into a fresh Claude Code or Codex session in your target repo. The orchestrator self-organizes from there.
 
 ---
 
@@ -139,6 +152,12 @@ Or with project-specific goals:
 
 ```
 /gauntlet ship the auth module, harden the CI, and polish the README to portfolio grade
+```
+
+In Codex, ask for the skill by name from inside your repo:
+
+```
+Use gauntlet to ship the auth module, harden the CI, and polish the README to portfolio grade
 ```
 
 The orchestrator reads your repo, writes `.harness/`, and proceeds through all six phases without asking permission between them.
@@ -206,9 +225,10 @@ gauntlet is an independent open-source methodology. It is not affiliated with or
 
 | Item | Status |
 |------|--------|
-| Core harness skill (`/gauntlet`) | Shipped |
+| Core harness skill (`/gauntlet` in Claude Code, `gauntlet` in Codex) | Shipped |
 | Bootstrap prompt (zero-install path) | Shipped |
-| Install script | Shipped |
+| Claude Code install target | Shipped |
+| Codex install target | Shipped |
 | Stack-specific auditor profiles (Python, Swift, TypeScript, Rust) | Planned |
 | `--dry-run` mode: produce the phase plan without executing | Considering |
 | Harness state viewer (render `.harness/` as a status dashboard) | Considering |

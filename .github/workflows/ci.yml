@@ -19,6 +19,26 @@ jobs:
       - name: Lint install.sh and uninstall.sh
         run: shellcheck install.sh uninstall.sh
 
+      - name: Smoke test install targets
+        run: |
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+
+          HOME="$tmp/home" ./install.sh --claude
+          test -s "$tmp/home/.claude/skills/gauntlet/SKILL.md"
+          HOME="$tmp/home" ./uninstall.sh --claude
+          test ! -d "$tmp/home/.claude/skills/gauntlet"
+
+          HOME="$tmp/home" ./install.sh --codex
+          test -s "$tmp/home/.codex/skills/gauntlet/SKILL.md"
+          HOME="$tmp/home" ./uninstall.sh --codex
+          test ! -d "$tmp/home/.codex/skills/gauntlet"
+
+          CODEX_HOME="$tmp/custom-codex" HOME="$tmp/home" ./install.sh --codex
+          test -s "$tmp/custom-codex/skills/gauntlet/SKILL.md"
+          CODEX_HOME="$tmp/custom-codex" HOME="$tmp/home" ./uninstall.sh --codex
+          test ! -d "$tmp/custom-codex/skills/gauntlet"
+
   validate-skill:
     name: Validate skill frontmatter
     runs-on: ubuntu-latest

@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# install.sh - install the gauntlet skill for Claude Code
+# install.sh - install the gauntlet skill for Claude Code or Codex
 # Usage:
-#   ./install.sh              # install to ~/.claude/skills/gauntlet/  (user-wide)
-#   ./install.sh --project    # install to ./.claude/skills/gauntlet/  (project-local)
-#   curl ... | bash           # remote install to ~/.claude/skills/gauntlet/
+#   ./install.sh                    # install to ~/.claude/skills/gauntlet/
+#   ./install.sh --claude           # install to ~/.claude/skills/gauntlet/
+#   ./install.sh --codex            # install to ${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/
+#   ./install.sh --project          # install to ./.claude/skills/gauntlet/
+#   ./install.sh --codex --project  # install to ./.codex/skills/gauntlet/
+#   curl ... | bash                 # remote install to ~/.claude/skills/gauntlet/
+#   curl ... | bash -s -- --codex   # remote install to ${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/
 
 set -euo pipefail
 
@@ -19,15 +23,36 @@ REMOTE_BASE="https://raw.githubusercontent.com/${REPO}/${BRANCH}"
 # Parse flags
 # ---------------------------------------------------------------------------
 PROJECT_MODE=false
+PLATFORM="claude"
+PLATFORM_EXPLICIT=false
 for arg in "$@"; do
   case "$arg" in
+    --claude)
+      if [ "$PLATFORM_EXPLICIT" = true ] && [ "$PLATFORM" != "claude" ]; then
+        printf 'Cannot combine --claude and --codex.\n' >&2
+        exit 1
+      fi
+      PLATFORM="claude"
+      PLATFORM_EXPLICIT=true
+      ;;
+    --codex)
+      if [ "$PLATFORM_EXPLICIT" = true ] && [ "$PLATFORM" != "codex" ]; then
+        printf 'Cannot combine --claude and --codex.\n' >&2
+        exit 1
+      fi
+      PLATFORM="codex"
+      PLATFORM_EXPLICIT=true
+      ;;
     --project)
       PROJECT_MODE=true
       ;;
     --help|-h)
-      printf 'Usage: %s [--project]\n' "$0"
-      printf '  (no flag)   install to ~/.claude/skills/gauntlet/\n'
-      printf '  --project   install to ./.claude/skills/gauntlet/\n'
+      printf 'Usage: %s [--claude|--codex] [--project]\n' "$0"
+      printf '  (no flag)           install to ~/.claude/skills/gauntlet/\n'
+      printf '  --claude            install to ~/.claude/skills/gauntlet/\n'
+      printf '  --codex             install to CODEX_HOME/skills/gauntlet, or ~/.codex/skills/gauntlet when unset\n'
+      printf '  --project           install to ./.claude/skills/gauntlet/\n'
+      printf '  --codex --project   install to ./.codex/skills/gauntlet/\n'
       exit 0
       ;;
     *)
@@ -40,10 +65,21 @@ done
 # ---------------------------------------------------------------------------
 # Determine destination
 # ---------------------------------------------------------------------------
-if [ "$PROJECT_MODE" = true ]; then
-  DEST_DIR=".claude/skills/gauntlet"
+if [ "$PLATFORM" = "codex" ]; then
+  PLATFORM_LABEL="Codex"
+  if [ "$PROJECT_MODE" = true ]; then
+    DEST_DIR=".codex/skills/gauntlet"
+  else
+    CODEX_ROOT="${CODEX_HOME:-${HOME}/.codex}"
+    DEST_DIR="${CODEX_ROOT}/skills/gauntlet"
+  fi
 else
-  DEST_DIR="${HOME}/.claude/skills/gauntlet"
+  PLATFORM_LABEL="Claude Code"
+  if [ "$PROJECT_MODE" = true ]; then
+    DEST_DIR=".claude/skills/gauntlet"
+  else
+    DEST_DIR="${HOME}/.claude/skills/gauntlet"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
@@ -86,7 +122,7 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# Verify the skill is in place and discoverable by Claude Code
+# Verify the skill is in place and discoverable by the host skill loader
 # ---------------------------------------------------------------------------
 INSTALLED_SKILL="${DEST_DIR}/SKILL.md"
 if [ ! -s "$INSTALLED_SKILL" ]; then
@@ -94,12 +130,17 @@ if [ ! -s "$INSTALLED_SKILL" ]; then
   exit 1
 fi
 if ! grep -q '^name:' "$INSTALLED_SKILL" || ! grep -q '^description:' "$INSTALLED_SKILL"; then
-  printf '[gauntlet] ERROR: %s lacks the name:/description: frontmatter Claude Code needs to load it.\n' "$INSTALLED_SKILL" >&2
+  printf '[gauntlet] ERROR: %s lacks the name:/description: frontmatter skill loaders need.\n' "$INSTALLED_SKILL" >&2
   exit 1
 fi
 printf '[gauntlet] Verified: SKILL.md is present with name/description frontmatter.\n'
 
 printf '\n'
-printf '  Done! Now run /gauntlet in Claude Code to start the harness.\n'
+if [ "$PLATFORM" = "codex" ]; then
+  printf '  Done! Ask Codex to use gauntlet in a repo to start the harness.\n'
+else
+  printf '  Done! Now run /gauntlet in Claude Code to start the harness.\n'
+fi
+printf '  Platform: %s\n' "$PLATFORM_LABEL"
 printf '  Skill location: %s/SKILL.md\n' "$DEST_DIR"
 printf '\n'

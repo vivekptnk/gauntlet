@@ -1,6 +1,6 @@
 ---
 name: gauntlet
-description: Boot a multi-agent generator-evaluator harness that audits, fixes, builds, and polishes the current repo in gated loops until evaluator panels judge it production grade. Use when the user says /gauntlet, or asks to "audit and fix the whole project", "run the gauntlet", or "run the harness". Optional args become project-specific mission goals.
+description: Boot a multi-agent generator-evaluator harness that audits, fixes, builds, and polishes the current repo in gated loops until evaluator panels judge it production grade. Use when the user says /gauntlet, asks Codex to use gauntlet, or asks to "audit and fix the whole project", "run the gauntlet", or "run the harness". Optional args or request text become project-specific mission goals.
 ---
 
 # gauntlet - Multi-Agent Production Harness
@@ -15,10 +15,14 @@ gauntlet is an independent open-source methodology. It is not affiliated with or
 
 MISSION: Audit the entire project, fix what's broken, build out the remaining roadmap, and
 polish docs to portfolio grade. Loop until independent evaluators judge it production grade.
-Additional mission goals from the user: $ARGUMENTS
+Additional mission goals from `/gauntlet` args or the triggering request: $ARGUMENTS
+If your host does not substitute `$ARGUMENTS`, use the user's request text instead.
 
-You own orchestration end-to-end. Use the Workflow tool for fan-out phases and the Agent tool
-for single specialists. Proceed phase by phase without asking permission; log, gate, continue.
+You own orchestration end-to-end. Use the host's orchestration tools for fan-out phases:
+Workflow/Agent in Claude Code, or available multi-agent/subagent tools in Codex. If no
+subagent tool is available, run clearly separated direct passes and preserve generator/evaluator
+separation with fresh prompts, explicit REFUTE instructions, and independent notes. Proceed
+phase by phase without asking permission; log, gate, continue.
 
 ## Non-negotiable rules
 

@@ -8,15 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+---
+
+## [0.2.0] - 2026-06-15
+
 ### Added
 
+- **Codex skill support**. `install.sh --codex` installs gauntlet to `${CODEX_HOME:-$HOME/.codex}/skills/gauntlet/`, and `uninstall.sh --codex` removes that target. `make install-codex` and `make uninstall-codex` wrap the same paths.
+- **Codex invocation docs**. README, CONTRIBUTING, the worked example, and the zero-install bootstrap prompt now describe using gauntlet from Codex as well as Claude Code.
 - **Release workflow** (`.github/workflows/release.yml`). Pushing a `v*` tag extracts that version's `CHANGELOG.md` section and publishes a GitHub Release (built-in `gh` CLI, no third-party actions).
 
 ### Changed
 
+- The skill now uses host-neutral orchestration language: Claude Code can use Workflow/Agent, while Codex can use available multi-agent/subagent tools or separated direct passes when subagents are unavailable.
 - Tightened the twelve rules from a self-audit: Rule 3 now specifies 2 skeptics for medium+ findings with a 3rd on a split (low-severity nits logged without a panel); Rule 4 gates from a clean checkout and defines a fallback gate when a repo has no CI; Rule 11 MAINTAINER lens checks doc-to-doc consistency; Rule 12 bounds the loop with an escalate-or-defer path. `BOOTSTRAP-PROMPT.md` is named the canonical rule source.
 - `install.sh` now verifies the installed `SKILL.md` exists with `name:`/`description:` frontmatter.
-- CI: renamed the markdown job to "Markdown files present" (it checks presence, not links); a missing required file now fails the build; `release.yml` extracts CHANGELOG sections with a literal match.
+- CI: renamed the markdown job to "Markdown files present" (it checks presence, not links); a missing required file now fails the build; `release.yml` extracts CHANGELOG sections with a literal match and omits changelog separators from release notes.
 
 ### Fixed
 

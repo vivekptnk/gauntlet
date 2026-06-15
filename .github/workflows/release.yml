@@ -32,6 +32,7 @@ jobs:
           awk -v ver="$VERSION" '
             index($0, "## [" ver "]") == 1 { flag=1; next }
             flag && /^## \[/ { flag=0 }
+            flag && /^---$/ { next }
             flag { print }
           ' CHANGELOG.md > release-notes.md
 

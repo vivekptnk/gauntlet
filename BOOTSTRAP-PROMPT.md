@@ -1,6 +1,6 @@
 # gauntlet - Bootstrap Prompt
 
-Paste everything below the line into a fresh Claude Code session in the target repo.
+Paste everything below the line into a fresh Claude Code or Codex session in the target repo.
 Fill the `<...>` slot. The orchestrator self-organizes from there.
 
 ---
@@ -21,7 +21,10 @@ grade.
 
 <ADD PROJECT GOALS - e.g. "ship feature X", "make the README slick", "fix all failing tests">
 
-You own orchestration end-to-end. Use workflows/subagents as aggressively as useful.
+You own orchestration end-to-end. Use the host's workflow, subagent, or multi-agent tools
+as aggressively as useful. If no subagent tool is available, run clearly separated direct
+passes and preserve generator/evaluator separation with fresh prompts, explicit REFUTE
+instructions, and independent notes.
 
 ## Non-negotiable harness rules
 
